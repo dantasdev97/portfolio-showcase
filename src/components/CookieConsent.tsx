@@ -2,21 +2,23 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Cookie } from "lucide-react";
-
-const STORAGE_KEY = "cookie-consent";
+import { applyConsent, getConsent, onOpenCookieSettings, setConsent, type Consent } from "@/lib/consent";
 
 const CookieConsent = () => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (!localStorage.getItem(STORAGE_KEY)) {
+    applyConsent();
+    if (!getConsent()) {
       const timer = setTimeout(() => setVisible(true), 800);
       return () => clearTimeout(timer);
     }
   }, []);
 
-  const decide = (choice: "accepted" | "rejected") => {
-    localStorage.setItem(STORAGE_KEY, choice);
+  useEffect(() => onOpenCookieSettings(() => setVisible(true)), []);
+
+  const decide = (choice: Consent) => {
+    setConsent(choice);
     setVisible(false);
   };
 

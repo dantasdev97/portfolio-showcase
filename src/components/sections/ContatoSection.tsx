@@ -1,9 +1,12 @@
 import { MapPin, Mail, Phone, Clock, MessageCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import ContactForm from "@/components/ContactForm";
+import { CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/contact";
+import { openCookieSettings } from "@/lib/consent";
 
 const contactRows = [
-  { icon: Mail, label: "Email", value: "daantadev@gmail.com" },
+  { icon: Mail, label: "Email", value: CONTACT_EMAIL },
   { icon: Phone, label: "Telefone", value: "+351 913 821 065" },
   { icon: Clock, label: "Fuso Horário", value: "GMT · WET (Lisboa)" },
 ];
@@ -76,7 +79,7 @@ const ContatoSection = () => {
         {/* Action buttons */}
         <div className="grid grid-cols-2 gap-3 mt-5">
           <a
-            href="https://wa.me/351913821065"
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 py-3 rounded-xl bg-primary text-primary-foreground text-sm font-heading font-semibold hover:brightness-110 transition-all"
@@ -86,7 +89,7 @@ const ContatoSection = () => {
             WhatsApp
           </a>
           <a
-            href="mailto:daantadev@gmail.com"
+            href={`mailto:${CONTACT_EMAIL}`}
             className="flex items-center justify-center gap-2 py-3 rounded-xl border border-primary/50 text-primary text-sm font-heading font-semibold hover:bg-primary/10 transition-all"
           >
             <Mail size={16} />
@@ -96,16 +99,7 @@ const ContatoSection = () => {
 
         {/* Message form */}
         <h3 className="text-xl font-heading font-semibold mt-10 mb-4">Enviar Mensagem</h3>
-        <form className="space-y-4">
-          <div className="grid sm:grid-cols-2 gap-4">
-            <input type="text" placeholder="Nome" className="w-full px-4 py-3 rounded-lg bg-secondary/50 border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors" />
-            <input type="email" placeholder="Email" className="w-full px-4 py-3 rounded-lg bg-secondary/50 border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors" />
-          </div>
-          <textarea rows={4} placeholder="Sua mensagem..." className="w-full px-4 py-3 rounded-lg bg-secondary/50 border border-border text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors resize-none" />
-          <button type="button" className="px-8 py-3 bg-primary text-primary-foreground rounded-lg font-semibold text-sm hover:brightness-110 transition-all">
-            Enviar
-          </button>
-        </form>
+        <ContactForm />
 
         {/* Legal footer */}
         <div className="mt-10 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted-foreground">
@@ -113,6 +107,7 @@ const ContatoSection = () => {
           <div className="flex items-center gap-4">
             <Link to="/termos" className="hover:text-primary transition-colors">Termos de Serviço</Link>
             <Link to="/privacidade" className="hover:text-primary transition-colors">Política de Privacidade</Link>
+            <button type="button" onClick={openCookieSettings} className="hover:text-primary transition-colors">Cookies</button>
           </div>
         </div>
       </div>

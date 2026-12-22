@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { sendLead } from "@/lib/contact";
+import LeadError from "@/components/LeadError";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Send, CheckCircle2, AlertCircle, Loader2, ChevronDown } from "lucide-react";
 
@@ -39,6 +41,10 @@ const schema = z.object({
     .or(z.literal("")),
   plano_key: z.string().optional(),
   mensagem: z.string().max(500, "Máximo 500 caracteres").optional().or(z.literal("")),
+  website: z.string().optional(),
+}).refine((d) => d.email || d.telefone, {
+  message: "Indique um email ou telefone",
+  path: ["email"],
 });
 
 type FormData = z.infer<typeof schema>;
@@ -74,26 +80,20 @@ export default function OrcamentoModal({ planos, defaultPlanoKey, defaultAddons 
     setState("sending");
     setErrorMsg("");
     try {
-      const res = await fetch("/api/orcamento", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nome: data.nome,
-          email: data.email || undefined,
-          telefone: data.telefone || undefined,
-          plano_key: data.plano_key || undefined,
-          addons_sel: addonsSel.length > 0 ? addonsSel : undefined,
-          mensagem: data.mensagem || undefined,
-        }),
+      await sendLead({
+        origem: "orcamento",
+        nome: data.nome,
+        email: data.email || undefined,
+        telefone: data.telefone || undefined,
+        plano_key: data.plano_key || undefined,
+        addons_sel: addonsSel.length > 0 ? addonsSel : undefined,
+        mensagem: data.mensagem || undefined,
+        website: data.website,
       });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error((err as { error?: string }).error ?? "Erro no servidor");
-      }
       setState("success");
     } catch (e) {
       setState("error");
-      setErrorMsg(e instanceof Error ? e.message : "Erro ao enviar. Tenta novamente.");
+      setErrorMsg(e instanceof Error ? e.message : "Não foi possível enviar");
     }
   }
 
@@ -127,7 +127,8 @@ export default function OrcamentoModal({ planos, defaultPlanoKey, defaultAddons 
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-all"
+            aria-label="Fechar"
+            className="w-11 h-11 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-secondary/60 transition-all"
           >
             <X size={16} />
           </button>
@@ -306,16 +307,9 @@ export default function OrcamentoModal({ planos, defaultPlanoKey, defaultAddons 
                 </div>
 
                 {/* Error banner */}
-                {state === "error" && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    className="flex items-center gap-2 px-4 py-3 rounded-xl bg-destructive/10 border border-destructive/30 text-sm text-destructive"
-                  >
-                    <AlertCircle size={14} />
-                    {errorMsg}
-                  </motion.div>
-                )}
+                {state === "error" && <LeadError message={errorMsg} draft={mensagemVal} />}
+
+                <input {...register("website")} type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
 
                 {/* Submit */}
                 <button
@@ -338,7 +332,7 @@ export default function OrcamentoModal({ planos, defaultPlanoKey, defaultAddons 
                 </button>
 
                 <p className="text-[11px] text-center text-muted-foreground">
-                  Apenas o nome é obrigatório · sem compromisso
+                  Nome e um contacto (email ou telefone) · sem compromisso
                 </p>
               </motion.form>
             )}

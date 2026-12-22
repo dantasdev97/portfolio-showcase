@@ -1,6 +1,13 @@
 import { ClipboardList, Instagram, Linkedin, Github } from "lucide-react";
 import { motion } from "framer-motion";
+import { socialLinks } from "@/lib/contact";
 import heroBg from "@/assets/hero-bg.jpg";
+
+const socials = [
+  { icon: Instagram, href: socialLinks.instagram, label: "Instagram" },
+  { icon: Linkedin, href: socialLinks.linkedin, label: "LinkedIn" },
+  { icon: Github, href: socialLinks.github, label: "GitHub" },
+].filter((s) => s.href);
 
 interface ProfileCardProps {
   onNavigate: (section: string) => void;
@@ -39,23 +46,22 @@ const ProfileCard = ({ onNavigate }: ProfileCardProps) => {
         </p>
 
         {/* Social Icons */}
-        <div className="flex gap-3 mt-5">
-          {[
-            { icon: Instagram, href: "#", label: "Instagram" },
-            { icon: Linkedin, href: "#", label: "LinkedIn" },
-            { icon: Github, href: "#", label: "GitHub" },
-          ].map(({ icon: Icon, href, label }) => (
+        {socials.length > 0 && <div className="flex gap-3 mt-5">
+          {socials.map(({ icon: Icon, href, label }) => (
             <motion.a
               key={label}
               href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
               whileHover={{ scale: 1.15, backgroundColor: "hsl(var(--primary) / 0.15)" }}
               whileTap={{ scale: 0.9 }}
-              className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-foreground transition-colors"
+              className="w-11 h-11 rounded-lg bg-secondary flex items-center justify-center text-foreground transition-colors"
             >
               <Icon size={18} />
             </motion.a>
           ))}
-        </div>
+        </div>}
 
         {/* CTA Button */}
         <div className="mt-5 w-full">

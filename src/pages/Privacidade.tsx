@@ -1,3 +1,4 @@
+import { openCookieSettings } from "@/lib/consent";
 import LegalLayout, { LegalSection } from "@/components/LegalLayout";
 
 const Privacidade = () => {
@@ -27,8 +28,8 @@ const Privacidade = () => {
         <p>Podemos recolher e tratar as seguintes categorias de dados:</p>
         <ul className="list-disc space-y-1 pl-5">
           <li>
-            <strong>Dados de contacto:</strong> nome, email e mensagem que nos envia voluntariamente
-            através do formulário de contacto.
+            <strong>Dados de contacto:</strong> nome, email, telefone, serviço de interesse e mensagem
+            que nos envia voluntariamente através dos formulários de contacto e de orçamento.
           </li>
           <li>
             <strong>Dados de navegação:</strong> endereço IP, tipo de navegador, páginas visitadas e
@@ -58,7 +59,12 @@ const Privacidade = () => {
           impede a utilização do Site.
         </p>
         <p>
-          Pode, a qualquer momento, eliminar os cookies através das definições do seu navegador.
+          Os cookies de análise só são utilizados se os aceitar. Pode mudar a sua escolha a qualquer
+          momento em{" "}
+          <button type="button" onClick={openCookieSettings} className="text-primary hover:underline">
+            definições de cookies
+          </button>
+          , ou eliminar os cookies através do seu navegador.
         </p>
       </LegalSection>
 
