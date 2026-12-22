@@ -20,7 +20,7 @@ const Privacidade = () => {
         <p>
           O responsável pelo tratamento dos dados é Augusto Dantas. Para qualquer questão
           relacionada com privacidade, pode contactar através do email{" "}
-          <a href="mailto:daantadev@gmail.com">daantadev@gmail.com</a>.
+          <a href="mailto:daantasdev@gmail.com">daantasdev@gmail.com</a>.
         </p>
       </LegalSection>
 
@@ -89,7 +89,7 @@ const Privacidade = () => {
         <p>
           Ao abrigo do RGPD, tem direito a aceder, retificar, apagar, limitar ou opor-se ao
           tratamento dos seus dados, bem como à portabilidade dos mesmos. Pode exercer estes direitos
-          contactando <a href="mailto:daantadev@gmail.com">daantadev@gmail.com</a>. Tem ainda o
+          contactando <a href="mailto:daantasdev@gmail.com">daantasdev@gmail.com</a>. Tem ainda o
           direito de apresentar reclamação junto da Comissão Nacional de Proteção de Dados (CNPD).
         </p>
       </LegalSection>

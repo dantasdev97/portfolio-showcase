@@ -82,7 +82,7 @@ const Termos = () => {
       <LegalSection title="9. Contacto">
         <p>
           Para qualquer esclarecimento sobre estes Termos, contacte{" "}
-          <a href="mailto:daantadev@gmail.com">daantadev@gmail.com</a>.
+          <a href="mailto:daantasdev@gmail.com">daantasdev@gmail.com</a>.
         </p>
       </LegalSection>
     </LegalLayout>

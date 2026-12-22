@@ -21,7 +21,7 @@ export const personJsonLd = {
   url: SITE_URL,
   image: absoluteUrl(DEFAULT_IMAGE),
   jobTitle: "Web Designer & Full Stack Developer",
-  email: "mailto:daantadev@gmail.com",
+  email: "mailto:daantasdev@gmail.com",
   telephone: "+351913821065",
   address: {
     "@type": "PostalAddress",

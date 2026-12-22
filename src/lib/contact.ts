@@ -1,4 +1,4 @@
-export const CONTACT_EMAIL = "daantadev@gmail.com";
+export const CONTACT_EMAIL = "daantasdev@gmail.com";
 export const WHATSAPP_URL = "https://wa.me/351913821065";
 
 /** Perfis sociais. Os que não têm `href` ficam escondidos. */
