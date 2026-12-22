@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { ArrowLeft, Check, Loader2 } from "lucide-react";
+import { ArrowLeft, Check, Loader2, MessageCircle } from "lucide-react";
 import LeadError from "@/components/LeadError";
-import { sendLead } from "@/lib/contact";
+import { CONTACT_EMAIL, DeliveryError, sendLead, whatsappUrl } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 import type { Plano } from "@/data/planos";
 import type { QuoteSelection } from "./quote-context";
@@ -38,6 +38,8 @@ const QuoteForm = ({ planos, selection, onDone }: Props) => {
   const [mensagem, setMensagem] = useState("");
   const [failed, setFailed] = useState("");
   const [sent, setSent] = useState(false);
+  // Pedido por escrito, para seguir por WhatsApp ou email se o servidor falhar.
+  const [handoff, setHandoff] = useState("");
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
 
@@ -56,7 +58,7 @@ const QuoteForm = ({ planos, selection, onDone }: Props) => {
       return;
     }
     headingRef.current?.focus({ preventScroll: true });
-  }, [step, sent]);
+  }, [step, sent, handoff]);
 
   const plano = planos.find((p) => p.key === planoKey);
 
@@ -81,6 +83,21 @@ const QuoteForm = ({ planos, selection, onDone }: Props) => {
       });
       setSent(true);
     } catch (e) {
+      if (e instanceof DeliveryError) {
+        setHandoff(
+          [
+            `Olá, sou ${data.nome} e queria pedir um orçamento.`,
+            plano && `Plano: ${plano.name}`,
+            addons.length > 0 && `Extras: ${addons.join(", ")}`,
+            mensagem.trim(),
+            data.telefone && `Telefone: ${data.telefone}`,
+            data.email && `Email: ${data.email}`,
+          ]
+            .filter(Boolean)
+            .join("\n")
+        );
+        return;
+      }
       setFailed(e instanceof Error ? e.message : "Não foi possível enviar");
     }
   };
@@ -96,6 +113,23 @@ const QuoteForm = ({ planos, selection, onDone }: Props) => {
           Obrigado. Vou ler com atenção e respondo pelo contacto que deixou.
         </p>
         <button type="button" onClick={onDone} className="btn btn-quiet mt-7 w-full">Voltar ao site</button>
+      </div>
+    );
+  }
+
+  if (handoff) {
+    return (
+      <div role="status" className="rise px-5 pb-[calc(2rem+env(safe-area-inset-bottom))] pt-8 md:px-7">
+        <h3 ref={headingRef} tabIndex={-1} className="subtitle outline-none">Falta só um toque</h3>
+        <p className="mt-2 text-muted-foreground">O pedido segue por WhatsApp ou email. A mensagem já está escrita, é só enviar.</p>
+        <p className="mt-5 max-h-44 overflow-y-auto whitespace-pre-line break-words rounded-2xl bg-secondary px-4 py-3.5 text-sm">{handoff}</p>
+        <a href={whatsappUrl(handoff)} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-5 w-full">
+          <MessageCircle size={19} aria-hidden="true" />
+          Enviar por WhatsApp
+        </a>
+        <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Pedido de orçamento")}&body=${encodeURIComponent(handoff)}`} className="btn btn-quiet mt-2.5 w-full">
+          Enviar por email
+        </a>
       </div>
     );
   }

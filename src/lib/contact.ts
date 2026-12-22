@@ -20,6 +20,9 @@ export interface LeadPayload {
   website?: string;
 }
 
+/** O servidor não conseguiu receber o pedido (não é um erro de preenchimento). */
+export class DeliveryError extends Error {}
+
 /** Envia um pedido. Lança um erro com mensagem apresentável se falhar. */
 export async function sendLead(lead: LeadPayload): Promise<void> {
   let res: Response;
@@ -30,11 +33,12 @@ export async function sendLead(lead: LeadPayload): Promise<void> {
       body: JSON.stringify(lead),
     });
   } catch {
-    throw new Error("Sem ligação ao servidor");
+    throw new DeliveryError("Sem ligação ao servidor");
   }
   const data = await res.json().catch(() => null);
   if (!res.ok || !data?.ok) {
-    throw new Error(data?.error ?? "Não foi possível enviar o pedido");
+    const message = data?.error ?? "Não foi possível enviar o pedido";
+    throw res.status === 400 ? new Error(message) : new DeliveryError(message);
   }
 }
 
