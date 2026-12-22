@@ -42,23 +42,20 @@ const Hero = () => {
 
       <m.div
         style={reduced ? undefined : { y }}
-        className="rise relative mt-2 [animation-delay:200ms] md:absolute md:inset-y-0 md:-right-[14vw] md:mt-0 lg:right-0 md:w-[68vw] md:max-w-[1100px]"
+        className="rise absolute inset-y-0 -right-[14vw] hidden w-[68vw] max-w-[1100px] [animation-delay:200ms] md:block lg:right-0"
       >
         <picture>
-          <source media="(min-width: 768px)" srcSet="/img/mimiart-1280.webp" />
+          {/* Só existe no desktop: no telemóvel a imagem nem chega a ser descarregada. */}
+          <source media="(min-width: 768px)" srcSet="/img/hero-desktop.webp" />
           <img
-            src="/img/hero-mobile-780.webp"
-            srcSet="/img/hero-mobile-480.webp 480w, /img/hero-mobile-780.webp 780w"
-            sizes="100vw"
-            width={780}
-            height={1265}
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
             alt="Loja online MimiArt aberta num telemóvel"
-            className="h-auto w-full [mask-image:linear-gradient(to_bottom,transparent,#000_14%,#000_78%,transparent)] md:h-full md:object-cover md:object-[50%_60%] md:[mask-image:radial-gradient(ellipse_52%_62%_at_52%_52%,#000_45%,transparent_100%)]"
+            className="h-full w-full object-cover object-[50%_60%] [mask-image:radial-gradient(ellipse_52%_62%_at_52%_52%,#000_45%,transparent_100%)]"
             {...{ fetchpriority: "high" }}
           />
         </picture>
       </m.div>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-40 md:block bg-gradient-to-t from-background to-transparent" />
     </section>
   );
 };

@@ -54,7 +54,7 @@
     "gallery": [
       {
         "type": "image",
-        "url": "https://owwj6nyigpfam4nn.public.blob.vercel-storage.com/projetos/barbearia-mockup-WVTxC1siv0fVGR7FRyBXOKPyllFLER.jpeg",
+        "url": "https://www.dantasdev.pt/img/barbearia-of-brothers-1280.webp",
         "alt": "Barbearia Of Brothers"
       }
     ],
@@ -90,14 +90,14 @@
       "Vite",
       "E-commerce"
     ],
-    "desc": "Loja online de arte com galeria e encomendas personalizadas.",
-    "fullDescription": "Plataforma de e-commerce para uma artista visual portuguesa, desenvolvida em React com Vite. O site combina uma loja de obras originais com galeria filtrada por coleção, sistema de encomendas personalizadas e checkout otimizado para conversão. O design é clean e elegante, valorizando as obras sem distrações, com navegação intuitiva e página de produto com zoom de alta resolução.",
-    "challenges": "O desafio foi criar uma experiência visual que valorizasse a arte sem sobrecarregar a interface, mantendo a loja funcional e o processo de checkout simples para todos os perfis de utilizador.",
+    "desc": "Loja online de produtos artesanais para bebé, feitos à mão em Portugal.",
+    "fullDescription": "Loja online da MimiArt, uma marca portuguesa de produtos artesanais para bebé: babetes, naninhas, mordedores, bonecos em croché e conjuntos feitos à mão.\n\nA coleção está organizada por categorias e tem pesquisa, para encontrar depressa a peça certa. Cada produto mostra fotografias grandes e o preço, e o pagamento é feito por cartão ou MB Way. O prazo das peças personalizadas aparece logo no topo do site, antes da compra.\n\nO desenho usa tons suaves e deixa as fotografias falarem, porque é nelas que se vê o cuidado de cada peça.",
+    "challenges": "O desafio foi manter uma coleção grande fácil de percorrer no telemóvel, sem perder o ambiente delicado e pessoal de uma marca feita à mão.",
     "liveUrl": "https://mimiart.pt",
     "gallery": [
       {
         "type": "image",
-        "url": "https://owwj6nyigpfam4nn.public.blob.vercel-storage.com/projetos/mimiart-mockup-ZSYaraGQHbAlykGWhIHeMZ5v1vRO1g.jpeg",
+        "url": "https://www.dantasdev.pt/img/mimiart-1280.webp",
         "alt": "MimiArt"
       }
     ],
