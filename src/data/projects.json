@@ -1,5 +1,44 @@
 [
   {
+    "id": "kromacar",
+    "title": "Kromacar",
+    "category": "Código",
+    "tags": [
+      "Next.js",
+      "Supabase",
+      "SEO"
+    ],
+    "desc": "Stand de seminovos e estética automóvel, com catálogo, simulador de financiamento e marcações online.",
+    "fullDescription": "Site e painel de gestão para a Kromacar, um stand de carros seminovos com estética automóvel na região de Leiria. Quem visita filtra as viaturas, simula a prestação e faz o pedido de financiamento online, com uma página privada para acompanhar o processo sem criar conta.\n\nNa estética, cada serviço tem a sua página e o cliente marca um horário livre diretamente no site. A agenda respeita o horário do stand, o número de carros em simultâneo e os dias de encerramento.\n\nPor trás está um painel feito à medida, onde a equipa gere viaturas, marcações, pedidos e contas do negócio no mesmo sítio. O SEO foi trabalhado de raiz: dados estruturados para viaturas e serviços, imagens de partilha próprias e sitemap sempre atualizado.",
+    "challenges": "O maior desafio foi juntar dois negócios num só site, a venda de carros e a estética, sem confundir quem chega. Cada um tem o seu percurso para o cliente, mas a equipa trabalha tudo num único painel.",
+    "liveUrl": "https://kromacar.pt",
+    "gallery": [
+      {
+        "type": "image",
+        "url": "https://www.dantasdev.pt/img/kromacar-1280.webp",
+        "alt": "Kromacar"
+      }
+    ],
+    "technologies": [
+      {
+        "name": "Next.js",
+        "iconSrc": "https://cdn.simpleicons.org/nextdotjs/ffffff"
+      },
+      {
+        "name": "TypeScript",
+        "iconSrc": "https://cdn.simpleicons.org/typescript/ffffff"
+      },
+      {
+        "name": "Tailwind",
+        "iconSrc": "https://cdn.simpleicons.org/tailwindcss/ffffff"
+      },
+      {
+        "name": "Supabase",
+        "iconSrc": "https://cdn.simpleicons.org/supabase/ffffff"
+      }
+    ]
+  },
+  {
     "id": "barbearia-of-brothers",
     "title": "Barbearia Of Brothers",
     "category": "Código",

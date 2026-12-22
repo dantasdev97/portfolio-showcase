@@ -19,7 +19,7 @@ export interface Project {
 export const projects: Project[] = projectsData as Project[];
 
 /** Projetos com versões otimizadas em /public/img. Os restantes usam a imagem original. */
-const OPTIMIZED = new Set(["barbearia-of-brothers", "mimiart"]);
+const OPTIMIZED = new Set(["kromacar", "barbearia-of-brothers", "mimiart"]);
 
 export function projectImage(project: Project): { src: string; srcSet?: string } | null {
   if (OPTIMIZED.has(project.id)) {
