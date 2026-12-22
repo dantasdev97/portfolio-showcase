@@ -1,0 +1,53 @@
+<!doctype html><html lang="pt-PT">
+<meta charset="utf-8">
+<title>Modelo de carrossel dantasdev</title>
+<style>
+@font-face{font-family:"Funnel Display";src:url(../../../src/assets/fonts/funnel-display-latin.woff2);font-weight:600}
+@font-face{font-family:Geist;src:url(../../../src/assets/fonts/geist-latin.woff2);font-weight:400 600}
+:root{--fundo:#090b0a;--cartao:#131614;--superficie:#1e2421;--linha:#282f2b;--texto:#f4f6f4;--texto-suave:#aab5af;--verde:#00e660;--verde-texto:#08120d;--erro:#f6655a;--azul-kromacar:#7494a7;--laranja-barbearia:#d18426;--rosa-mimiart:#c8989d;--espaco-1:8px;--espaco-2:12px;--espaco-3:24px;--espaco-4:36px;--ig-junto:32px;--ig-margem:80px;--ig-topo-story:270px;--ig-fundo-story:380px;--raio-pequeno:12px;--raio-cartao:28px;--ig-raio:64px;--raio-total:9999px;--font-titulo:"Funnel Display", system-ui, sans-serif;--font-texto:Geist, system-ui, sans-serif;}*{box-sizing:border-box;margin:0;padding:0}body{width:1080px;font-family:Geist}
+.p{position:relative;width:1080px;height:1350px;overflow:hidden;background:var(--fundo);color:var(--texto);padding:80px;display:flex;flex-direction:column}
+.p>*{position:relative}.p:not(.v)::before{content:"";position:absolute;inset:0 0 auto 0;height:700px;background:url(../../../src/assets/hero-bg.webp) var(--px) 0/2160px auto;opacity:var(--o,.6);transform:scaleX(var(--e,1));-webkit-mask-image:linear-gradient(#000 25%,transparent)}
+.foto{flex:1;margin-top:48px;border-radius:64px;overflow:hidden;min-height:0;position:relative}.foto img{position:absolute;width:1400px;left:-240px;top:-50px}
+.site{text-align:center;font:600 40px/1 Geist;margin-top:36px}
+.p.s{height:1920px;padding:270px 80px 380px}
+.g{font:600 148px/.96 "Funnel Display";letter-spacing:-.038em;text-wrap:balance}.t{font:600 116px/1 "Funnel Display";letter-spacing:-.032em;text-wrap:balance}
+.x{font:400 44px/1.38 Geist;letter-spacing:-.006em;color:var(--texto-suave);margin-top:28px;text-wrap:pretty}.nota{white-space:nowrap;opacity:.85}
+.busca{display:flex;align-items:center;gap:26px;height:128px;padding:0 44px;border-radius:99px;background:var(--texto);color:var(--verde-texto);font:600 50px/1 Geist;letter-spacing:-.02em;white-space:nowrap}.busca em{width:5px;height:58px;background:var(--verde);margin-left:-18px}
+.painel{margin:auto -80px -80px 0;padding:48px 80px 0 48px;height:750px;background:var(--cartao);border-radius:64px 0 0 0}
+.r{display:flex;gap:36px;padding:38px 8px 34px;border-bottom:3px solid var(--linha)}.r b{font:600 64px/1 "Funnel Display";color:var(--texto-suave);width:52px}.r strong{font:600 44px/1.1 Geist;display:block;margin-bottom:22px}.r u{display:block;height:16px;border-radius:9px;background:#39423d;margin-top:14px}
+.r.seu{margin:30px 0 0 -14px;padding:34px 22px;background:var(--verde);color:var(--verde-texto);border:0;border-radius:36px;height:300px}.r.seu b{color:inherit}.r.seu u{background:#08120d44}
+.pares{margin-top:auto;display:flex;flex-direction:column;gap:64px}.pares p{display:flex;align-items:center;gap:26px;margin:30px 0 0 44px;font:600 52px/1.2 Geist;letter-spacing:-.015em;color:var(--verde)}
+.graf{margin:auto 0 auto -80px;flex:none}
+.v{background:var(--verde);color:var(--verde-texto)}
+ul{list-style:none;margin:auto 0 40px}li{display:flex;align-items:center;gap:34px;padding:35px 0;font:600 54px/1.15 Geist;letter-spacing:-.02em;border-top:3px solid #08120d2e}li i{display:grid;place-items:center;flex:none;width:76px;height:76px;border-radius:50%;background:var(--verde-texto);color:var(--verde)}
+.cta{background:var(--verde-texto);color:var(--texto);border-radius:99px;height:136px;display:grid;place-items:center;font:600 44px/1 Geist;letter-spacing:-.015em}
+</style>
+
+<!-- Abertura: pesquisa -->
+<section class="p" style="--px:0"><h2 class="g" style="font-size:128px">Procuraram por si. Apareceu outro.</h2>
+<div class="painel"><div class="busca"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>barbearia em leiria</span><em></em></div>
+<div class="r "><b>1</b><div><strong>Outra barbearia</strong><u style="width:610px"></u><u style="width:430px"></u></div></div><div class="r "><b>2</b><div><strong>Mais outra</strong><u style="width:560px"></u><u style="width:480px"></u></div></div><div class="r seu"><b>9</b><div><strong>O seu negócio</strong><u style="width:590px"></u><u style="width:400px"></u></div></div></div></section>
+
+<!-- Contexto: pares -->
+<section class="p" style="--px:0;--e:1;--o:.35"><h2 class="t" style="font-size:112px">Quem pesquisa já sabe o que quer.</h2>
+<div class="pares">
+<div><div class="busca"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>barbearia em leiria</span></div><p><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>Quer marcar um corte</p></div>
+<div><div class="busca"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>carros usados leiria</span></div><p><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>Quer ver viaturas</p></div>
+<div><div class="busca"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>prenda para bebé à mão</span></div><p><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>Quer encomendar</p></div></div></section>
+
+<!-- Gráfico -->
+<section class="p" style="--px:0;--e:-1"><h2 class="t">O anúncio acaba.<br>A página fica.</h2>
+<svg class="graf" width="1080" height="640" viewBox="0 0 1080 640"><g stroke="#282f2b" stroke-width="3"><path d="M80 80H1000M80 310H1000M80 540H1000"/></g>
+<path d="M80 540V190H560V540" fill="#1e2421"/><path d="M80 190H560V540H1000" fill="none" stroke="#aab5af" stroke-width="8" stroke-linejoin="round"/>
+<path d="M80 532C330 524 500 460 640 330S860 130 1000 104" fill="none" stroke="#00e660" stroke-width="16" stroke-linecap="round"/><circle cx="988" cy="105" r="26" fill="#00e660"/>
+<g font-family="Geist" font-weight="600" font-size="38"><text x="112" y="258" fill="#f4f6f4">Anúncio</text><text x="592" y="516" fill="#aab5af">Acabou o orçamento</text><text x="1000" y="50" text-anchor="end" fill="#00e660">Página bem posicionada</text></g></svg>
+<p class="x">Os anúncios trazem visitas enquanto paga. O SEO leva mais tempo, mas continua a trazer contactos. <span class="nota">Gráfico ilustrativo.</span></p></section>
+
+<!-- Trabalho real -->
+<section class="p" style="--px:-1080px;--e:-1"><h2 class="t">Depois do clique, conta a primeira impressão.</h2>
+<div class="foto"><img src="../../../public/img/barbearia-of-brothers-1280.webp" alt=""></div><p class="x" style="margin-top:36px">Na Barbearia Of Brothers, marcar está logo no primeiro ecrã.</p></section>
+
+<!-- Convite -->
+<section class="p v"><h2 class="g" style="font-size:136px">O que faço em cada site</h2>
+<ul><li><i><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>Um título claro por página</li><li><i><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>Abre depressa no telemóvel</li><li><i><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>Dados que o Google entende</li><li><i><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></i>Contacto sempre à mão</li></ul>
+<div class="cta">Quer o seu assim? Envie-me mensagem.</div><p class="site">dantasdev.pt</p></section>
