@@ -1,5 +1,4 @@
 import type { CSSProperties } from "react";
-import { Share2 } from "lucide-react";
 
 interface ShareButtonsProps {
   /** URL absoluta a partilhar */
@@ -77,9 +76,7 @@ const ShareButtons = ({ url, title, image }: ShareButtonsProps) => {
 
   return (
     <div>
-      <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3 flex items-center gap-2">
-        <Share2 size={14} /> Partilhar
-      </h3>
+      <h2 className="mb-3 text-base font-semibold">Partilhar</h2>
       <div className="flex flex-wrap gap-2.5">
         {networks.map((n) => (
           <a
@@ -89,7 +86,7 @@ const ShareButtons = ({ url, title, image }: ShareButtonsProps) => {
             rel="noopener noreferrer"
             aria-label={`Partilhar no ${n.name}`}
             title={`Partilhar no ${n.name}`}
-            className="flex items-center justify-center w-10 h-10 rounded-xl bg-secondary/60 border border-border text-foreground/80 transition-all hover:text-[var(--share-color)] hover:border-[var(--share-color)] hover:-translate-y-0.5"
+            className="flex items-center justify-center press h-11 w-11 rounded-full bg-secondary text-foreground/85 hover:text-[var(--share-color)]"
             style={{ "--share-color": n.color } as CSSProperties}
           >
             {n.icon}

@@ -1,36 +1,37 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import GridBackground from "@/components/GridBackground";
+import { domAnimation, LazyMotion, MotionConfig } from "framer-motion";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import CookieConsent from "@/components/CookieConsent";
+import QuoteProvider from "@/components/quote/QuoteProvider";
+import ScrollManager from "@/components/ScrollManager";
+import SiteFooter from "@/components/SiteFooter";
+import { MobileBar, SiteHeader } from "@/components/SiteHeader";
 import Index from "./pages/Index";
-import ProjectDetail from "./pages/ProjectDetail";
-import Privacidade from "./pages/Privacidade";
-import Termos from "./pages/Termos";
 import NotFound from "./pages/NotFound";
-
-const queryClient = new QueryClient();
+import Privacidade from "./pages/Privacidade";
+import ProjectDetail from "./pages/ProjectDetail";
+import Termos from "./pages/Termos";
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <GridBackground />
+  <LazyMotion features={domAnimation} strict>
+    <MotionConfig reducedMotion="user">
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/projeto/:id" element={<ProjectDetail />} />
-          <Route path="/privacidade" element={<Privacidade />} />
-          <Route path="/termos" element={<Termos />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-        <CookieConsent />
+        <QuoteProvider>
+          <ScrollManager />
+          <SiteHeader />
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/projeto/:id" element={<ProjectDetail />} />
+            <Route path="/privacidade" element={<Privacidade />} />
+            <Route path="/termos" element={<Termos />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+          <SiteFooter />
+          <MobileBar />
+          <CookieConsent />
+        </QuoteProvider>
       </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+    </MotionConfig>
+  </LazyMotion>
 );
 
 export default App;

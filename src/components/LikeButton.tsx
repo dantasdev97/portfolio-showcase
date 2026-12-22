@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Heart } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { getDeviceId, hasLiked, setLiked } from "@/lib/device";
 
 interface LikeButtonProps {
@@ -70,20 +70,20 @@ const LikeButton = ({ projectId }: LikeButtonProps) => {
       disabled={pending}
       aria-pressed={liked}
       aria-label={liked ? "Remover gosto" : "Gostar deste projeto"}
-      className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-heading font-semibold transition-all disabled:opacity-60 ${
+      className={`press flex min-h-11 items-center gap-2 px-4 rounded-full border text-sm font-semibold disabled:opacity-60 ${
         liked
           ? "bg-primary/15 border-primary/50 text-primary"
           : "bg-secondary/60 border-border text-foreground/80 hover:border-primary/40 hover:text-primary"
       }`}
     >
-      <motion.span
+      <m.span
         key={liked ? "on" : "off"}
-        initial={{ scale: 0.6 }}
+        initial={{ scale: 0.8 }}
         animate={{ scale: 1 }}
-        transition={{ type: "spring", stiffness: 500, damping: 15 }}
+        transition={{ type: "spring", duration: 0.4, bounce: 0.25 }}
       >
         <Heart size={18} className={liked ? "fill-primary" : ""} />
-      </motion.span>
+      </m.span>
       <span>{count ?? "—"}</span>
     </button>
   );

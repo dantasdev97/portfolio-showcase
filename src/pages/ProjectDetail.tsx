@@ -1,40 +1,28 @@
-import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, ExternalLink, ShieldCheck } from "lucide-react";
-import { motion } from "framer-motion";
-import { projects } from "@/data/projects";
-import { useState } from "react";
-import TechIcon from "@/components/TechIcon";
+import { Link, useParams } from "react-router-dom";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import LikeButton from "@/components/LikeButton";
 import Seo from "@/components/Seo";
 import ShareButtons from "@/components/ShareButtons";
-import LikeButton from "@/components/LikeButton";
+import { useQuote } from "@/components/quote/quote-context";
+import { projectImage, projects, techLabel } from "@/data/projects";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/seo";
-
-function scoreColor(n: number): string {
-  return n >= 90 ? "hsl(var(--primary))" : n >= 50 ? "#e3b341" : "#f25555";
-}
+import NotFound from "./NotFound";
 
 const ProjectDetail = () => {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
+  const { openQuote } = useQuote();
   const project = projects.find((p) => p.id === id);
-  const [activeImg, setActiveImg] = useState(0);
+  if (!project) return <NotFound />;
 
-  if (!project) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <Seo title="Projeto não encontrado | Augusto Dantas" path="/" noindex />
-        <div className="text-center">
-          <p className="text-muted-foreground mb-4">Projeto não encontrado.</p>
-          <button onClick={() => navigate("/")} className="text-primary font-medium">
-            Voltar ao início
-          </button>
-        </div>
-      </div>
-    );
-  }
-
+  const image = projectImage(project);
+  // A primeira imagem já está no topo da página.
+  const extras = project.gallery.filter((g) => g !== project.gallery.find((x) => x.type === "image"));
+  const scores = [
+    { label: "PageSpeed em telemóvel", value: project.pagespeed?.mobile },
+    { label: "PageSpeed em computador", value: project.pagespeed?.desktop },
+  ].filter((s) => s.value != null);
   const projectPath = `/projeto/${project.id}`;
-  const heroImage = project.gallery[0]?.url ?? "/perfil.jpg";
+  const heroImage = image?.src ?? "/perfil.jpg";
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -57,205 +45,78 @@ const ProjectDetail = () => {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col justify-center px-4 py-10 max-w-[760px] mx-auto">
-      <Seo
-        title={`${project.title} | Augusto Dantas`}
-        description={project.desc}
-        path={projectPath}
-        jsonLd={jsonLd}
-      />
-      {/* Back button */}
-      <motion.button
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        onClick={() => navigate("/")}
-        className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-6 font-medium text-sm"
-      >
-        <ArrowLeft size={18} />
-        Voltar
-      </motion.button>
+    <main className="shell pt-20 md:pt-28">
+      <Seo title={`${project.title} | Augusto Dantas`} description={project.desc} path={projectPath} jsonLd={jsonLd} />
+      <Link to="/#projetos" className="press inline-flex min-h-11 items-center gap-2 font-medium text-muted-foreground hover:text-foreground">
+        <ArrowLeft size={18} aria-hidden="true" />
+        Projetos
+      </Link>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="glass-card overflow-hidden lg:h-[660px] lg:flex lg:flex-col"
-      >
-        {/* Gallery */}
-        <div className="relative lg:shrink-0">
-          {project.gallery.length > 0 && (
+      {image && (
+        <div className="mt-3 aspect-[5/4] overflow-hidden rounded-[1.75rem] bg-secondary [view-transition-name:project-media] md:aspect-[2/1]">
+          <img
+            src={image.src}
+            srcSet={image.srcSet}
+            sizes="(min-width: 1160px) 1100px, 100vw"
+            alt={`Site ${project.title} num telemóvel`}
+            className="h-full w-full object-cover md:object-[50%_45%]"
+          />
+        </div>
+      )}
+
+      <div className="mt-9 grid gap-10 md:mt-14 md:grid-cols-[1.6fr_1fr] md:gap-16">
+        <div>
+          <h1 className="title">{project.title}</h1>
+          <p className="mt-4 text-xl leading-snug text-foreground/90">{project.desc}</p>
+          <div className="mt-8 max-w-[62ch] space-y-5 leading-[1.7] text-muted-foreground md:text-lg md:leading-[1.7]">
+            {project.fullDescription.split("\n\n").map((p) => <p key={p}>{p}</p>)}
+          </div>
+          {project.challenges && (
             <>
-              {project.gallery[activeImg]?.type === "video" ? (
-                <video
-                  src={project.gallery[activeImg].url}
-                  controls
-                  className="w-full h-[300px] md:h-[400px] object-cover"
-                />
-              ) : (
-                <img
-                  src={project.gallery[activeImg]?.url}
-                  alt={project.gallery[activeImg]?.alt || project.title}
-                  className="w-full h-[300px] md:h-[400px] object-cover"
-                  onError={(e) => {
-                    const fallback = project.gallery[activeImg]?.fallback;
-                    if (fallback && e.currentTarget.src !== fallback) {
-                      e.currentTarget.src = fallback;
-                    }
-                  }}
-                />
-              )}
-
-              {project.gallery.length > 1 && (
-                <div className="flex gap-2 p-4 overflow-x-auto">
-                  {project.gallery.map((item, i) => (
-                    <button
-                      key={i}
-                      onClick={() => setActiveImg(i)}
-                      className={`shrink-0 w-20 h-14 rounded-lg overflow-hidden border-2 transition-all ${
-                        i === activeImg ? "border-primary" : "border-transparent opacity-60 hover:opacity-100"
-                      }`}
-                    >
-                      {item.type === "video" ? (
-                        <div className="w-full h-full bg-muted flex items-center justify-center text-xs text-muted-foreground">
-                          ▶ Vídeo
-                        </div>
-                      ) : (
-                        <img
-                          src={item.url}
-                          alt={item.alt || ""}
-                          className="w-full h-full object-cover"
-                          onError={(e) => {
-                            const fallback = item.fallback;
-                            if (fallback && e.currentTarget.src !== fallback) {
-                              e.currentTarget.src = fallback;
-                            }
-                          }}
-                        />
-                      )}
-                    </button>
-                  ))}
-                </div>
-              )}
+              <h2 className="subtitle mt-10">O maior desafio</h2>
+              <p className="mt-3 max-w-[62ch] leading-[1.7] text-muted-foreground md:text-lg md:leading-[1.7]">{project.challenges}</p>
             </>
           )}
-        </div>
-
-        {/* Content */}
-        <div className="p-6 md:p-8 flex flex-col gap-6 lg:flex-1 lg:overflow-y-auto scrollbar-hide">
-          {/* Title + tags */}
-          <div>
-            <h1 className="text-2xl md:text-3xl font-heading font-bold">{project.title}</h1>
-            <div className="flex gap-2 mt-3 flex-wrap">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-xs px-3 py-1 rounded-full bg-primary/15 text-primary font-medium"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Description */}
-          <div className="space-y-4 leading-relaxed">
-            <p className="text-foreground/90 whitespace-pre-line">{project.fullDescription}</p>
-            {project.challenges && (
-              <p className="text-sm text-foreground/70 italic border-l-2 border-primary/30 pl-4">
-                {project.challenges}
-              </p>
-            )}
-          </div>
-
-          {/* Technologies — horizontal scroll */}
-          <div>
-            <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">
-              Tecnologias
-            </h3>
-            <div className="flex gap-3 overflow-x-auto pb-1 -mx-1 px-1 scrollbar-hide">
-              {project.technologies.map((tech) => (
-                <div
-                  key={tech.name}
-                  className="shrink-0 flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary/60 border border-border"
-                >
-                  <TechIcon src={tech.iconSrc} alt={tech.name} className="w-5 h-5" />
-                  <span className="text-sm font-medium">{tech.name}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Performance & Segurança */}
-          {(project.pagespeed?.mobile != null ||
-            project.pagespeed?.desktop != null ||
-            project.sslValid) && (
-            <div>
-              <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">
-                Performance &amp; Segurança
-              </h3>
-              <div className="flex flex-wrap gap-3">
-                {project.pagespeed?.mobile != null && (
-                  <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary/60 border border-border">
-                    <span className="text-sm text-muted-foreground">PageSpeed Mobile</span>
-                    <span
-                      className="text-base font-bold"
-                      style={{ color: scoreColor(project.pagespeed.mobile) }}
-                    >
-                      {project.pagespeed.mobile}
-                    </span>
-                  </div>
-                )}
-                {project.pagespeed?.desktop != null && (
-                  <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary/60 border border-border">
-                    <span className="text-sm text-muted-foreground">PageSpeed Desktop</span>
-                    <span
-                      className="text-base font-bold"
-                      style={{ color: scoreColor(project.pagespeed.desktop) }}
-                    >
-                      {project.pagespeed.desktop}
-                    </span>
-                  </div>
-                )}
-                {project.sslValid && (
-                  <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary/60 border border-border text-primary">
-                    <ShieldCheck size={16} />
-                    <span className="text-sm font-medium">SSL válido</span>
-                  </div>
-                )}
-              </div>
+          {extras.length > 0 && (
+            <div className="mt-10 grid gap-4">
+              {extras.map((item) =>
+                item.type === "video" ? (
+                  <video key={item.url} src={item.url} controls preload="metadata" className="w-full rounded-[1.5rem]" />
+                ) : (
+                  <img key={item.url} src={item.url} alt={item.alt || project.title} loading="lazy" className="w-full rounded-[1.5rem]" />
+                )
+              )}
             </div>
           )}
+        </div>
 
-          {/* Gosto + Partilha */}
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between border-t border-border pt-6">
-            <div>
-              <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">
-                Gostaste?
-              </h3>
-              <LikeButton projectId={project.id} />
-            </div>
-            <ShareButtons
-              url={absoluteUrl(projectPath)}
-              title={project.title}
-              image={absoluteUrl(heroImage)}
-            />
-          </div>
-
-          {/* Live button — bottom */}
+        <aside className="panel h-fit p-6 md:sticky md:top-28 md:p-8">
           {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:brightness-110 transition-all"
-            >
-              <ExternalLink size={16} />
-              Ver Projeto ao Vivo
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-quiet w-full">
+              Ver site ao vivo
+              <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           )}
-        </div>
-      </motion.div>
-    </div>
+          <button type="button" onClick={() => openQuote()} className="btn btn-primary mt-2.5 w-full">Quero um site assim</button>
+          {scores.length > 0 && (
+            <dl className="mt-7">
+              {scores.map((s) => (
+                <div key={s.label} className="flex items-baseline justify-between border-t border-border py-3">
+                  <dt className="text-muted-foreground">{s.label}</dt>
+                  <dd className="text-xl font-semibold tabular-nums">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <h2 className="mt-7 text-base font-semibold">Feito com</h2>
+          <p className="mt-1.5 text-muted-foreground">{project.technologies.map((t) => techLabel(t.name)).join(", ")}</p>
+          <div className="mt-7 space-y-5 border-t border-border pt-6">
+            <LikeButton projectId={project.id} />
+            <ShareButtons url={absoluteUrl(projectPath)} title={project.title} image={absoluteUrl(heroImage)} />
+          </div>
+        </aside>
+      </div>
+    </main>
   );
 };
 

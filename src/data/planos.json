@@ -3,7 +3,7 @@
     "key": "landing",
     "name": "Landing Page",
     "preco_base": 350,
-    "descricao": "Site profissional de apresentação para o teu negócio.",
+    "descricao": "Site profissional de apresentação para o seu negócio.",
     "features": [
       { "text": "Design moderno e responsivo" },
       { "text": "SEO básico incluído" },
@@ -21,7 +21,7 @@
     "key": "loja",
     "name": "Loja Online",
     "preco_base": 500,
-    "descricao": "E-commerce completo para vender os teus produtos online.",
+    "descricao": "E-commerce completo para vender os seus produtos online.",
     "features": [
       { "text": "Tudo de Landing Page" },
       { "text": "Produtos ilimitados" },

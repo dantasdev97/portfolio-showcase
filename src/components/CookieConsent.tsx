@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { Cookie } from "lucide-react";
+import { AnimatePresence, m } from "framer-motion";
+import { EASE_OUT } from "@/lib/motion";
 import { applyConsent, getConsent, onOpenCookieSettings, setConsent, type Consent } from "@/lib/consent";
 
 const CookieConsent = () => {
@@ -25,54 +25,27 @@ const CookieConsent = () => {
   return (
     <AnimatePresence>
       {visible && (
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
+        <m.div
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 40 }}
-          transition={{ type: "spring", stiffness: 260, damping: 26 }}
-          className="fixed inset-x-0 bottom-0 z-[100] flex justify-center px-4 pb-4 pointer-events-none"
+          exit={{ opacity: 0, y: 16, transition: { duration: 0.15 } }}
+          transition={{ duration: 0.3, ease: EASE_OUT }}
+          className="pointer-events-none fixed inset-x-0 bottom-[calc(4.5rem+max(0.75rem,env(safe-area-inset-bottom)))] z-[60] px-3 md:bottom-5 md:px-5"
         >
-          <div
-            role="dialog"
-            aria-live="polite"
+          <section
             aria-label="Aviso de cookies"
-            className="glass-card pointer-events-auto flex w-full max-w-3xl flex-col items-start gap-4 p-5 md:flex-row md:items-center md:gap-6 md:p-6"
-            style={{ boxShadow: "0 0 30px hsl(145 100% 45% / 0.12), 0 8px 40px rgba(0,0,0,0.5)" }}
+            className="pointer-events-auto rounded-[1.5rem] bg-popover p-4 shadow-[0_12px_40px_rgb(0_0_0/0.5)] ring-1 ring-border md:max-w-sm md:p-5"
           >
-            <div className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/15 sm:flex">
-              <Cookie className="text-primary" size={22} />
-            </div>
-
-            <p className="flex-1 text-sm leading-relaxed text-muted-foreground">
-              Usamos cookies e análise de tráfego para melhorar a experiência.{" "}
-              <Link
-                to="/privacidade"
-                className="font-medium text-primary underline-offset-4 hover:underline"
-              >
-                Política de privacidade
-              </Link>
-              .
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Posso usar cookies de análise para perceber o que funciona no site?{" "}
+              <Link to="/privacidade" className="text-foreground underline underline-offset-4">Saber mais</Link>
             </p>
-
-            <div className="flex w-full shrink-0 gap-3 md:w-auto">
-              <button
-                type="button"
-                onClick={() => decide("rejected")}
-                className="flex-1 rounded-xl border border-border px-5 py-2.5 text-sm font-heading font-semibold text-foreground transition-colors hover:bg-secondary/60 md:flex-none"
-              >
-                Rejeitar
-              </button>
-              <button
-                type="button"
-                onClick={() => decide("accepted")}
-                className="flex-1 rounded-xl bg-primary px-5 py-2.5 text-sm font-heading font-semibold text-primary-foreground transition-all hover:brightness-110 md:flex-none"
-                style={{ boxShadow: "0 0 20px hsl(145 100% 45% / 0.3)" }}
-              >
-                Aceitar todos
-              </button>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <button type="button" onClick={() => decide("rejected")} className="btn btn-quiet min-h-11 px-4 text-sm">Rejeitar</button>
+              <button type="button" onClick={() => decide("accepted")} className="btn btn-quiet min-h-11 px-4 text-sm">Aceitar</button>
             </div>
-          </div>
-        </motion.div>
+          </section>
+        </m.div>
       )}
     </AnimatePresence>
   );

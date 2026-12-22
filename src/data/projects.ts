@@ -15,8 +15,22 @@ export interface Project {
   sslValid?: boolean;
 }
 
-export const categories = ["Todos", "Código", "Vídeos"];
-
 // Fonte de dados gerida pelo app desktop (publica via commit/push neste JSON).
-// Os dois projetos iniciais foram migrados para projects.json.
 export const projects: Project[] = projectsData as Project[];
+
+/** Projetos com versões otimizadas em /public/img. Os restantes usam a imagem original. */
+const OPTIMIZED = new Set(["barbearia-of-brothers", "mimiart"]);
+
+export function projectImage(project: Project): { src: string; srcSet?: string } | null {
+  if (OPTIMIZED.has(project.id)) {
+    return {
+      src: `/img/${project.id}-1280.webp`,
+      srcSet: `/img/${project.id}-800.webp 800w, /img/${project.id}-1280.webp 1280w`,
+    };
+  }
+  const image = project.gallery.find((g) => g.type === "image");
+  return image ? { src: image.url } : null;
+}
+
+const TECH_LABELS: Record<string, string> = { framermotion: "Framer Motion" };
+export const techLabel = (name: string) => TECH_LABELS[name] ?? name;
