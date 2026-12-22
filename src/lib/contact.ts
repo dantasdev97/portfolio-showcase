@@ -5,7 +5,7 @@ export const WHATSAPP_URL = "https://wa.me/351913821065";
 export const socialLinks = {
   instagram: "",
   linkedin: "",
-  github: "",
+  github: "https://github.com/dantasdev97",
 };
 
 export interface LeadPayload {

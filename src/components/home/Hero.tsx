@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { m, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { MessageCircle } from "lucide-react";
+import ProfileCard from "@/components/ProfileCard";
 import { useQuote } from "@/components/quote/quote-context";
 import { WHATSAPP_URL } from "@/lib/contact";
 
@@ -15,7 +16,8 @@ const Hero = () => {
 
   return (
     <section ref={ref} className="relative overflow-hidden md:min-h-[min(54rem,100svh)]">
-      <div className="shell relative z-10 pt-24 md:flex md:min-h-[min(54rem,100svh)] md:flex-col md:justify-center md:pt-16">
+      <div className="shell relative z-10 pt-5 md:flex md:min-h-[min(54rem,100svh)] md:flex-col md:justify-center md:pt-16">
+        <ProfileCard className="rise mb-11 md:hidden" />
         <h1 className="display max-w-[11ch]" aria-label={HEADLINE.join(" ")}>
           {HEADLINE.map((word, i) => (
             <span key={i} aria-hidden="true">
@@ -30,7 +32,7 @@ const Hero = () => {
           online, desde <span className="font-medium text-foreground">{minPrice} €</span>.
         </p>
         <div className="rise mt-7 flex flex-wrap gap-2.5" style={{ animationDelay: "360ms" }}>
-          <button type="button" onClick={() => openQuote()} className="btn btn-primary">Pedir orçamento</button>
+          <button type="button" onClick={() => openQuote()} className="btn btn-primary hidden md:inline-flex">Pedir orçamento</button>
           <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">
             <MessageCircle size={18} aria-hidden="true" />
             WhatsApp

@@ -1,3 +1,4 @@
+import ProfileCard from "@/components/ProfileCard";
 import Reveal from "@/components/Reveal";
 
 const PATH = [
@@ -9,18 +10,8 @@ const PATH = [
 const About = () => (
   <section id="sobre" className="shell pt-24 md:pt-36">
     <div className="grid gap-9 md:grid-cols-[1fr_1.25fr] md:items-center md:gap-16">
-      <Reveal>
-        <img
-          src="/img/perfil-900.webp"
-          srcSet="/img/perfil-480.webp 480w, /img/perfil-900.webp 900w"
-          sizes="(min-width: 768px) 480px, 100vw"
-          width={900}
-          height={900}
-          alt="Augusto Dantas junto ao porto"
-          loading="lazy"
-          decoding="async"
-          className="aspect-square w-full rounded-[1.75rem] object-cover md:aspect-[4/5] md:object-[65%_50%]"
-        />
+      <Reveal className="hidden md:block">
+        <ProfileCard className="mx-auto max-w-[360px]" />
       </Reveal>
       <div>
         <h2 className="title max-w-[14ch]">Fala sempre com quem faz.</h2>

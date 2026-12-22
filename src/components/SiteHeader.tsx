@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useQuote } from "@/components/quote/quote-context";
 
 const LINKS = [
@@ -10,9 +10,11 @@ const LINKS = [
 
 /** Topo: marca sempre, navegação completa a partir do tablet. */
 export const SiteHeader = () => {
+  // No telemóvel, o cartão de perfil já abre a página inicial com o nome.
+  const home = useLocation().pathname === "/";
   const { openQuote } = useQuote();
   return (
-    <header className="absolute inset-x-0 top-0 z-50 md:fixed">
+    <header className={`absolute inset-x-0 top-0 z-50 md:fixed md:block ${home ? "hidden" : ""}`}>
       <div className="shell flex h-16 items-center justify-between md:mt-3 md:h-auto">
         <Link to="/" className="whitespace-nowrap rounded-full py-2.5 text-[1.0625rem] font-semibold tracking-[-0.02em] md:material md:flex md:h-14 md:items-center md:px-6">
           Augusto Dantas

@@ -15,6 +15,7 @@ export default {
     extend: {
       fontFamily: {
         heading: ['Geist', 'system-ui', 'sans-serif'],
+        card: ['"Space Grotesk"', 'sans-serif'],
         body: ['Geist', 'system-ui', 'sans-serif'],
       },
       colors: {
