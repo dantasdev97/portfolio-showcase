@@ -2,9 +2,6 @@ import { flushSync } from "react-dom";
 import type { MouseEvent } from "react";
 import type { NavigateFunction } from "react-router-dom";
 
-/** Curva de saída usada em toda a página (igual a --ease-out no CSS). */
-export const EASE_OUT: [number, number, number, number] = [0.23, 1, 0.32, 1];
-
 type ViewTransitionDocument = Document & {
   startViewTransition?: (update: () => void) => { finished: Promise<void> };
 };

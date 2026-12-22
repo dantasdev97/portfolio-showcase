@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Heart } from "lucide-react";
-import { m } from "framer-motion";
 import { getDeviceId, hasLiked, setLiked } from "@/lib/device";
 
 interface LikeButtonProps {
@@ -76,14 +75,9 @@ const LikeButton = ({ projectId }: LikeButtonProps) => {
           : "bg-secondary/60 border-border text-foreground/80 hover:border-primary/40 hover:text-primary"
       }`}
     >
-      <m.span
-        key={liked ? "on" : "off"}
-        initial={{ scale: 0.8 }}
-        animate={{ scale: 1 }}
-        transition={{ type: "spring", duration: 0.4, bounce: 0.25 }}
-      >
+      <span key={liked ? "on" : "off"} className={liked ? "pop" : undefined}>
         <Heart size={18} className={liked ? "fill-primary" : ""} />
-      </m.span>
+      </span>
       <span>{count ?? "—"}</span>
     </button>
   );

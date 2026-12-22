@@ -14,11 +14,16 @@ const QuoteProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     let active = true;
     fetchPlanos().then((p) => active && p && setPlanos(p));
-    // Adianta o código do formulário quando a página já está pronta.
-    const timer = window.setTimeout(() => loadSheet().catch(() => {}), 2500);
+    // Adianta o código do formulário ao primeiro gesto, sem pesar na abertura da página.
+    const gestures = ["scroll", "pointerdown", "keydown"] as const;
+    const preload = () => {
+      gestures.forEach((g) => window.removeEventListener(g, preload));
+      loadSheet().catch(() => {});
+    };
+    gestures.forEach((g) => window.addEventListener(g, preload, { passive: true }));
     return () => {
       active = false;
-      window.clearTimeout(timer);
+      gestures.forEach((g) => window.removeEventListener(g, preload));
     };
   }, []);
 

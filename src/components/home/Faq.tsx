@@ -19,7 +19,7 @@ const Faq = () => {
           <details key={item.q} name="faq" className="group border-t border-border">
             <summary className="flex min-h-[4.5rem] cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-semibold leading-snug tracking-[-0.01em] [&::-webkit-details-marker]:hidden">
               {item.q}
-              <Plus size={22} aria-hidden="true" className="shrink-0 text-muted-foreground transition-transform duration-200 ease-[var(--ease-out)] group-open:rotate-45 motion-reduce:transition-none" />
+              <Plus size={22} aria-hidden="true" className="shrink-0 text-muted-foreground transition-transform duration-200 ease-ui group-open:rotate-45 motion-reduce:transition-none" />
             </summary>
             <p className="max-w-[56ch] pb-6 text-muted-foreground md:text-lg">{item.a}</p>
           </details>

@@ -11,6 +11,8 @@ export default defineConfig({
     },
   },
   plugins: [react()],
+  // Só para gerar as páginas no fim do build (scripts/prerender.mjs).
+  ssr: { noExternal: ["react-helmet-async", "react-router-dom", "react-router", "@remix-run/router"] },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

@@ -1,9 +1,8 @@
 import { useRef, type PointerEvent, type ReactNode } from "react";
-import { m, useInView } from "framer-motion";
 import { Search, ShieldCheck } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import { projects } from "@/data/projects";
-import { EASE_OUT } from "@/lib/motion";
+import { useReveal } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
 
 /** Peça do mosaico com uma luz suave que segue o cursor (só com rato). */
@@ -35,19 +34,17 @@ const TileText = ({ title, children }: { title: string; children: ReactNode }) =
 
 const Score = ({ value }: { value: number }) => {
   const ref = useRef<SVGSVGElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
+  useReveal(ref);
   return (
     <div className="relative h-32 w-32">
       <svg ref={ref} viewBox="0 0 100 100" className="h-full w-full -rotate-90" aria-hidden="true">
         <circle cx="50" cy="50" r="45" fill="none" strokeWidth="6" className="stroke-secondary" />
-        <m.circle
-          cx="50" cy="50" r="45" fill="none" strokeWidth="6" strokeLinecap="round" className="stroke-primary"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: inView ? value / 100 : 0 }}
-          transition={{ duration: 1.1, ease: EASE_OUT }}
+        <circle
+          cx="50" cy="50" r="45" fill="none" strokeWidth="6" strokeLinecap="round" className="score stroke-primary"
+          pathLength={100} strokeDasharray={`${value} 100`}
         />
       </svg>
-      <span className="absolute inset-0 flex items-center justify-center text-[2.5rem] font-semibold tracking-[-0.04em] tabular-nums">{value}</span>
+      <span className="absolute inset-0 flex items-center justify-center font-heading text-[2.625rem] font-semibold tracking-[-0.03em] tabular-nums">{value}</span>
     </div>
   );
 };

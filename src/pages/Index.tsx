@@ -7,11 +7,11 @@ import Pricing from "@/components/home/Pricing";
 import Process from "@/components/home/Process";
 import Projects from "@/components/home/Projects";
 import Strengths from "@/components/home/Strengths";
-import { DEFAULT_TITLE, personJsonLd } from "@/lib/seo";
+import { DEFAULT_TITLE, homeJsonLd } from "@/lib/seo";
 
 const Index = () => (
   <main>
-    <Seo title={DEFAULT_TITLE} path="/" jsonLd={personJsonLd} />
+    <Seo title={DEFAULT_TITLE} path="/" jsonLd={homeJsonLd} />
     <Hero />
     <Projects />
     <Strengths />

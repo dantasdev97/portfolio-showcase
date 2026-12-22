@@ -1,17 +1,14 @@
 {
-  "name": "Augusto Dantas | Web Designer & Full Stack Developer",
+  "name": "Augusto Dantas, web designer em Leiria",
   "short_name": "Augusto Dantas",
   "lang": "pt-PT",
-  "description": "Portfólio de Augusto Dantas — Web Designer & Full Stack Developer em Leiria, Portugal.",
+  "description": "Criação de sites e lojas online em Leiria.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0f14",
-  "theme_color": "#00e660",
+  "background_color": "#090b0a",
+  "theme_color": "#090b0a",
   "icons": [
-    {
-      "src": "/favicon-dantas.png",
-      "sizes": "192x192 512x512",
-      "type": "image/png"
-    }
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }

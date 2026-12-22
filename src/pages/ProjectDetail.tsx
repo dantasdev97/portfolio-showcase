@@ -4,8 +4,8 @@ import LikeButton from "@/components/LikeButton";
 import Seo from "@/components/Seo";
 import ShareButtons from "@/components/ShareButtons";
 import { useQuote } from "@/components/quote/quote-context";
-import { projectImage, projects, techLabel } from "@/data/projects";
-import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/seo";
+import { projectImage, projects, projectSeo, techLabel } from "@/data/projects";
+import { SITE_URL, absoluteUrl, authorRef } from "@/lib/seo";
 import NotFound from "./NotFound";
 
 const ProjectDetail = () => {
@@ -21,6 +21,7 @@ const ProjectDetail = () => {
     { label: "PageSpeed em telemóvel", value: project.pagespeed?.mobile },
     { label: "PageSpeed em computador", value: project.pagespeed?.desktop },
   ].filter((s) => s.value != null);
+  const others = projects.filter((p) => p.id !== project.id).slice(0, 3);
   const projectPath = `/projeto/${project.id}`;
   const heroImage = image?.src ?? "/perfil.jpg";
   const jsonLd = [
@@ -32,7 +33,9 @@ const ProjectDetail = () => {
       url: absoluteUrl(projectPath),
       image: absoluteUrl(heroImage),
       keywords: project.tags.join(", "),
-      creator: { "@type": "Person", name: SITE_NAME, url: SITE_URL },
+      inLanguage: "pt-PT",
+      creator: authorRef,
+      ...(project.liveUrl && { sameAs: project.liveUrl }),
     },
     {
       "@context": "https://schema.org",
@@ -46,7 +49,7 @@ const ProjectDetail = () => {
 
   return (
     <main className="shell pt-20 md:pt-28">
-      <Seo title={`${project.title} | Augusto Dantas`} description={project.desc} path={projectPath} jsonLd={jsonLd} />
+      <Seo {...projectSeo(project)} path={projectPath} jsonLd={jsonLd} />
       <Link to="/#projetos" className="press inline-flex min-h-11 items-center gap-2 font-medium text-muted-foreground hover:text-foreground">
         <ArrowLeft size={18} aria-hidden="true" />
         Projetos
@@ -57,8 +60,11 @@ const ProjectDetail = () => {
           <img
             src={image.src}
             srcSet={image.srcSet}
-            sizes="(min-width: 1160px) 1100px, 100vw"
+            sizes="(min-width: 1160px) 1100px, calc(100vw - 2.5rem)"
             alt={`Site ${project.title} num telemóvel`}
+            width={1280}
+            height={1030}
+            {...{ fetchpriority: "high" }}
             className="h-full w-full object-cover md:object-[50%_45%]"
           />
         </div>
@@ -116,6 +122,25 @@ const ProjectDetail = () => {
           </div>
         </aside>
       </div>
+
+      {others.length > 0 && (
+        <nav aria-labelledby="outros" className="mt-20 md:mt-28">
+          <h2 id="outros" className="subtitle">Outros projetos</h2>
+          <ul className="mt-5">
+            {others.map((p) => (
+              <li key={p.id} className="border-t border-border">
+                <Link to={`/projeto/${p.id}`} className="press group flex min-h-[4.5rem] items-center justify-between gap-6 py-4">
+                  <span>
+                    <span className="font-heading text-xl font-semibold tracking-[-0.016em]">{p.title}</span>
+                    <span className="mt-0.5 block text-muted-foreground">{p.desc}</span>
+                  </span>
+                  <ArrowUpRight size={22} aria-hidden="true" className="shrink-0 text-muted-foreground group-hover:text-primary" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </main>
   );
 };

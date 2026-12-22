@@ -2,7 +2,7 @@ import type { Config } from "tailwindcss";
 
 export default {
   darkMode: ["class"],
-  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}", "!./src/components/ui/**"],
   prefix: "",
   theme: {
     container: {
@@ -14,9 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ['Geist', 'system-ui', 'sans-serif'],
+        heading: ['"Funnel Display"', '"Funnel recurso"', 'system-ui', 'sans-serif'],
         card: ['"Space Grotesk"', 'sans-serif'],
-        body: ['Geist', 'system-ui', 'sans-serif'],
+        body: ['Geist', '"Geist recurso"', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -62,6 +62,9 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+      },
+      transitionTimingFunction: {
+        ui: "var(--ease-out)",
       },
       borderRadius: {
         lg: "var(--radius)",

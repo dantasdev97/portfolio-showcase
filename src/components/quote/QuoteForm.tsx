@@ -162,7 +162,7 @@ const QuoteForm = ({ planos, selection, onDone }: Props) => {
       <div className="px-5 pt-3 md:px-7" role="progressbar" aria-label="Progresso do pedido" aria-valuemin={1} aria-valuemax={3} aria-valuenow={step + 1}>
         <div className="h-1 overflow-hidden rounded-full bg-secondary">
           <div
-            className="h-full w-full origin-left rounded-full bg-primary transition-transform duration-300 ease-[var(--ease-out)] motion-reduce:transition-none"
+            className="h-full w-full origin-left rounded-full bg-primary transition-transform duration-300 ease-ui motion-reduce:transition-none"
             style={{ transform: `scaleX(${(step + 1) / 3})` }}
           />
         </div>

@@ -1,8 +1,6 @@
 import { useState } from "react";
-import { AnimatePresence, m } from "framer-motion";
 import { Check } from "lucide-react";
 import { useQuote } from "@/components/quote/quote-context";
-import { EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const SHORT: Record<string, string> = { landing: "Landing", loja: "Loja", app: "App" };
@@ -23,13 +21,13 @@ const Pricing = () => {
   return (
     <section id="precos" className="shell pt-24 md:pt-36">
       <h2 className="title max-w-[15ch]">Um preço de partida claro.</h2>
-      <p className="lead mt-4 max-w-[46ch]">Escolha o que mais se aproxima. O valor final depende do que precisar, e sabe-o antes de começarmos.</p>
+      <p className="lead mt-4 max-w-[46ch]">Criação de sites, lojas online e aplicações. O valor final depende do que precisar, e sabe-o antes de começarmos.</p>
 
       <div className="panel mt-9 p-2.5 md:mt-14">
         <div role="group" aria-label="Escolher plano" className="relative grid rounded-full bg-background p-1" style={{ gridTemplateColumns: `repeat(${planos.length}, 1fr)` }}>
           <span
             aria-hidden="true"
-            className="absolute inset-y-1 left-1 rounded-full bg-foreground transition-transform duration-300 ease-[var(--ease-out)] motion-reduce:transition-none"
+            className="absolute inset-y-1 left-1 rounded-full bg-foreground transition-transform duration-300 ease-ui motion-reduce:transition-none"
             style={{ width: `calc((100% - 0.5rem) / ${planos.length})`, transform: `translateX(${index * 100}%)` }}
           />
           {planos.map((p) => (
@@ -54,19 +52,10 @@ const Pricing = () => {
           <div className="flex flex-col">
             <p className="text-muted-foreground">{plano.name}, desde</p>
             <div className="mt-1 h-[5.5rem] md:h-[8rem]" aria-live="polite">
-              <AnimatePresence mode="wait" initial={false}>
-                <m.p
-                  key={plano.key}
-                  initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: -10, filter: "blur(6px)", transition: { duration: 0.12 } }}
-                  transition={{ duration: 0.28, ease: EASE_OUT }}
-                  className="text-[5rem] font-semibold leading-none tracking-[-0.06em] tabular-nums md:text-[7.5rem]"
-                >
-                  {plano.preco_base}
-                  <span className="ml-1 text-[0.5em] tracking-normal text-muted-foreground">€</span>
-                </m.p>
-              </AnimatePresence>
+              <p key={plano.key} className="swap font-heading text-[5.25rem] font-semibold leading-none tracking-[-0.045em] tabular-nums md:text-[7.75rem]">
+                {plano.preco_base}
+                <span className="ml-1.5 text-[0.5em] tracking-normal text-muted-foreground">€</span>
+              </p>
             </div>
             <p className="mt-3 max-w-[36ch] text-lg leading-snug">{plano.descricao}</p>
             <button
@@ -81,16 +70,10 @@ const Pricing = () => {
           <div>
             <ul className="divide-y divide-border">
               {plano.features.map((f, i) => (
-                <m.li
-                  key={`${plano.key}-${f.text}`}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.25, ease: EASE_OUT, delay: i * 0.03 }}
-                  className="flex items-center gap-3 py-3.5"
-                >
+                <li key={`${plano.key}-${f.text}`} className="rise flex items-center gap-3 py-3.5 [--rise:6px] [animation-duration:250ms]" style={{ animationDelay: `${i * 30}ms` }}>
                   <Check size={18} strokeWidth={2.5} className="shrink-0 text-primary" aria-hidden="true" />
                   {f.text}
-                </m.li>
+                </li>
               ))}
             </ul>
             {plano.addons.length > 0 && (
