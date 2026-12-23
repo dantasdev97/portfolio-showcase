@@ -82,7 +82,7 @@ Só se mexeres no `cena.js`: numa pasta temporária, instala `three@0.170.0` e `
 
 ## Stories dos destaques
 
-Pasta `stories/`. Os textos dos seis destaques estão em `stories/textos.md`; o primeiro desenhado é `stories/como-faco.cjs`.
+Pasta `stories/`. Os textos dos seis destaques estão em `stories/textos.md`; já desenhados: `stories/como-faco.cjs` e `stories/dicas.cjs`.
 
 - Usam a cena 3D dos trabalhos, com `alto:1920` nos dados: `cd trabalho && node caso.cjs ../stories/<nome>.cjs <pasta-de-saída>`.
 - A linha verde 3D das capas atravessa todos os stories, e em cada um transforma-se no que o texto diz: balão, clipe, cabo do interruptor, seta.
@@ -90,7 +90,8 @@ Pasta `stories/`. Os textos dos seis destaques estão em `stories/textos.md`; o 
 - Texto entre os 270 px de cima e os 380 px de baixo.
 - Nos títulos, evita palavras com «b» a meio («recebe»): o pé do «b» da Funnel Display lê-se como um ponto.
 - O último pede uma ação e deixa espaço para o autocolante do Instagram (link ou pergunta), com a linha a apontar para lá. Nunca desenhes um autocolante falso.
-- Peças do estúdio em `pecas-estudio.js`: degraus, folha, caneta, interruptor, seta.
+- O destaque conta uma história com princípio e fim: em «Dicas», as três luzes começam apagadas e, no fim, a que falhou tem o cabo solto.
+- Peças em `pecas-estudio.js` (degraus, folha, caneta, interruptor, seta) e `pecas-testes.js` (luz, ficha, pesquisa com lente, punho, cronómetro, envelope).
 
 ## Peças soltas (estilo anterior)
 

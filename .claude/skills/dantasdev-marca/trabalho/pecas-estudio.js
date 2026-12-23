@@ -1,9 +1,9 @@
 // Peças 3D para falar do meu trabalho, de autoria própria. 1 unidade = 100 px.
 import * as T from 'three';import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-const U=100,pl=(c,o={})=>new T.MeshPhysicalMaterial({color:c,roughness:.26,clearcoat:1,clearcoatRoughness:.12,envMapIntensity:.7,...o});
-const M=(g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;return o};
-const pilula=(w,h)=>{const s=new T.Shape(),a=w/2-h/2,r=h/2;s.moveTo(0,-r);s.absarc(a,0,r,-Math.PI/2,Math.PI/2);s.absarc(-a,0,r,Math.PI/2,1.5*Math.PI);s.closePath();return s};
-const torno=(p,m,n=96)=>M(new T.LatheGeometry(p.map(a=>new T.Vector2(...a)),n),m);
+const U=100;export const pl=(c,o={})=>new T.MeshPhysicalMaterial({color:c,roughness:.26,clearcoat:1,clearcoatRoughness:.12,envMapIntensity:.7,...o});
+export const M=(g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;return o};
+export const pilula=(w,h)=>{const s=new T.Shape(),a=w/2-h/2,r=h/2;s.moveTo(0,-r);s.absarc(a,0,r,-Math.PI/2,Math.PI/2);s.absarc(-a,0,r,Math.PI/2,1.5*Math.PI);s.closePath();return s};
+export const torno=(p,m,n=96)=>M(new T.LatheGeometry(p.map(a=>new T.Vector2(...a)),n),m);
 // degraus: alturas em px, do primeiro ao último, a partir do canto inferior esquerdo
 export function degraus({largura,alturas,cor}){const g=new T.Group(),w=largura/U;alturas.forEach((h,i)=>g.add(M(new RoundedBoxGeometry(w-.05,h/U,w,8,.16),pl(cor),w*(i+.5),h/U/2,0)));return g}
 // proposta: duas folhas com a ponta levantada

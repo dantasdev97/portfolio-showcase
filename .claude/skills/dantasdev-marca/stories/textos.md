@@ -34,15 +34,15 @@ Autocolante: link para dantasdev.pt/#precos no 6.
 
 Autocolante: link do dantasdev.pt por baixo da seta, no 6.
 
-## 4. Dicas
+## 4. Dicas (desenhado)
 
 1. **Três testes ao seu site.** Faça-os agora mesmo, no telemóvel.
-2. **Procure o que vende, não o seu nome.** Escreva no Google o serviço e a cidade. Aparece?
-3. **Abra o site sem Wi-Fi.** Conte até três. Já se vê tudo?
+2. **Não procure o seu nome.** Escreva no Google o que vende e a sua cidade. Aparece?
+3. **Conte até três.** Desligue o Wi-Fi e abra o site. Ao três, já se vê tudo?
 4. **Escreva a si mesmo.** Preencha o formulário do seu site. A mensagem chegou?
-5. **Falhou algum?** Envie-me o link. Digo-lhe por onde começar.
+5. **Falhou algum?** Envie-me o link do site. Digo-lhe por onde começar.
 
-Autocolante: pergunta, no 5.
+Autocolante: perguntas, por baixo da ficha, no 5. «Florista em Leiria» é uma pesquisa de exemplo.
 
 ## 5. Dúvidas
 
