@@ -5,23 +5,57 @@ description: Marca dantasdev (Augusto Dantas, web designer em Leiria). Usar semp
 
 # Marca dantasdev
 
-Estilo Apple: fundo quase preto, uma frase curta ao centro e um só objeto grande por imagem (um iPhone, um painel de vidro ou um número).
+O estilo oficial dos carrosséis é o **fluido**: letra grande à esquerda, cor inteira por slide e um fundo que atravessa todos os slides e conta a história do tema. Aprovado pelo Augusto com três carrosséis (SEO, IA e segurança).
 
-## Fazer um post
+O estilo anterior (escuro, ao centro, iPhone e vidro) fica só para peças soltas feitas com `modelo.html`, até serem refeitas. Se os dois chocarem, ganha o fluido.
 
-1. Se houver uma imagem de referência, tira dela só a estrutura: composição, escala da letra, ritmo. Nunca as fotos, os textos ou o logótipo.
-2. Escolhe a ideia de cada imagem antes de desenhar. Uma ideia por imagem.
-3. Copia `modelo.html` com outro nome dentro desta pasta, fica só com as secções de que precisas e troca o conteúdo. Cada `<section class="p">` é uma imagem e o comentário por cima diz qual é. O estilo está em `estilo.css`.
-4. Exporta: `node .claude/skills/dantasdev-marca/exportar.cjs <ficheiro.html> <pasta-de-saída>`. Avisa se algum texto sair da imagem ou se faltar um ficheiro.
-5. Abre cada PNG e revê com a lista no fim. Só depois mostra.
+## Fazer um carrossel
 
-Entrega os PNG numerados, um zip e uma legenda pronta a colar. Não guardes as peças no git, a não ser que o Augusto peça.
+1. Escolhe o tema na área do Augusto (sites, SEO, IA, segurança, preços). O conteúdo é para donos de negócios em geral, não para um cliente dele.
+2. Escolhe **uma linha contínua** que represente o tema e escreve a história dela, do primeiro ao último slide. Cada carrossel tem a sua:
+
+   | Modelo | Linha | História |
+   | --- | --- | --- |
+   | `carrosseis/seo.py` | rota verde num mapa | sai do telemóvel, faz três paragens, chega ao destino |
+   | `carrosseis/ia.py` | onda de voz | a pergunta cresce até encher o slide seguinte de cor |
+   | `carrosseis/seguranca.py` | túnel com texto | a mensagem entra legível, viaja cifrada, chega legível |
+
+3. Copia o modelo mais próximo com outro nome e muda textos, linha e componentes. Não repitas a linha de outro carrossel.
+4. Gera e exporta, dentro de `carrosseis/`: `python3 novo.py && node exportar.cjs novo.html <pasta-de-saída>`. O exportador avisa de textos perto da margem e cria `tira.png`, com todos lado a lado.
+5. Abre a tira e cada PNG, revê com a lista no fim e só depois mostra.
+
+Entrega os PNG numerados, um zip e uma legenda pronta a colar. A tira é só para rever, não se publica. Não guardes as peças exportadas no git, a não ser que o Augusto peça.
+
+### Estrutura que funciona
+
+1. Pergunta que o dono de um negócio faz a si mesmo ("A IA conhece o seu negócio?")
+2. O que quase ninguém sabe, dito de forma simples, com código ou exemplo verdadeiro
+3. Uma ideia forte com uma palavra ou número gigante
+4. Erros a evitar ou passos, fáceis de guardar
+5. Prova real, só quando existe e está confirmada
+6. Um teste que a pessoa faz na hora, e o convite ("Envie-me o link")
+
+### Desenho
+
+- Fundos por slide: `#0b0f0d`, `#e6ece9` e `#00e660`. Alterna; um só slide todo verde por carrossel, e nunca o último.
+- Título à esquerda, Funnel Display 500, 108 a 148 px, até duas linhas, letras juntas (-0,045em). Margem de 56 px.
+- Texto de apoio 46 a 60 px. Código em Geist Mono.
+- **Sem cartões.** O texto vive direto no fundo. Um componente moderno grande por slide, no máximo: interruptor, código de seis números, linha do tempo, medidor, barra do browser, barra de mensagem.
+- Destaques: marcador verde por trás do texto (`<u>`) e risco verde (classe `r`).
+- Fotografias gratuitas (Pexels, Poly Haven), tratadas com `carrosseis/foto.py`, ou objetos recortados. A imagem tem de ser mesmo do tema: cabos de rede não são segurança de sites.
+- Nada de ruído atrás do texto. Nada de ícones genéricos (cadeado, calendário) como peça principal.
+- A linha contínua e as cores encaixam ao pixel entre slides. Texto nenhum toca na linha nem na curva.
+
+## Peças soltas (estilo anterior)
+
+Copia `modelo.html`, fica só com as secções de que precisas e exporta com `node .claude/skills/dantasdev-marca/exportar.cjs <ficheiro.html> <pasta-de-saída>`. Cada `<section class="p">` é uma imagem.
 
 ## Tamanhos
 
 | Peça | Medida | Zona segura |
 | --- | --- | --- |
-| Post e carrossel | 1080 × 1350 | 80 px em toda a volta |
+| Carrossel fluido | 1080 × 1350 | 56 px dos lados |
+| Post solto | 1080 × 1350 | 80 px em toda a volta |
 | Story e capa de reel | 1080 × 1920 (`class="p s"`) | 270 px em cima, 380 px em baixo |
 | Foto de perfil | 1080 × 1080 | corte em círculo |
 
@@ -29,7 +63,10 @@ Entrega os PNG numerados, um zip e uma legenda pronta a colar. Não guardes as p
 
 | Nome | Código | Uso |
 | --- | --- | --- |
-| fundo | `#090b0a` | base de quase tudo, com as partículas verdes no topo |
+| preto | `#0b0f0d` | fundo escuro e texto escuro dos carrosséis |
+| claro | `#e6ece9` | fundo claro dos carrosséis |
+| cinza-texto | `#59665f` | texto riscado ou de apoio sobre claro |
+| fundo | `#090b0a` | base das peças soltas, com as partículas verdes no topo |
 | cartao | `#131614` | painéis |
 | superficie | `#1e2421` | etiquetas, blocos de gráfico |
 | linha | `#282f2b` | linhas finas, nunca texto |
@@ -44,6 +81,7 @@ Vidro (`vidro`, `nt`, `tl`) só em painéis sobre o fundo escuro. Sem degradês 
 
 ## Letra
 
+- Isto vale para as peças soltas; os carrosséis seguem "Desenho", acima.
 - **Funnel Display 600** para títulos e números. **Geist 400 e 600** para o resto. Estão em `src/assets/fonts/`.
 - Título 98 a 136 px, até duas linhas, texto 46 px. Nada abaixo de 36 px, exceto dentro de capturas de sites.
 - Ao centro, letras juntas, linhas apertadas. Maiúscula só no início da frase.
@@ -68,15 +106,14 @@ Primeira pessoa, português de Portugal, cliente tratado por você. Frases curta
 
 Só números e resultados que se possam provar. Gráficos sem dados reais levam "Gráfico ilustrativo". Os preços vêm de `src/data/planos.json`, sempre com "desde".
 
-## Regras de composição
+## Regras para tudo
 
-- **Sem marca de água:** nem nome, nem foto, nem logótipo, nem contagem de páginas. `dantasdev.pt` só na última imagem, como contacto.
-- A primeira imagem prende: uma situação que o cliente reconhece, não uma definição.
-- Cada imagem do carrossel tem um objeto diferente: conversa, notificações, gráfico, trabalho real, lista. Nunca só texto em todas.
-- O conteúdo ocupa pelo menos três quartos da altura. Espaço vazio só se for intencional.
-- A última imagem é um convite simples, em fundo verde. No máximo um fundo verde por carrossel.
-- Trabalho real dentro do iPhone, com as capturas de `ecras/`, sobre a cor do cliente. Fotos verdadeiras, nada de imagens de banco.
-- Conversas, notificações e preços inventados são exemplos: diz isso na legenda e não imites apps de outras marcas.
+- **Sem marca de água:** nem nome, nem site, nem foto, nem logótipo, nem contagem de páginas, nem "Deslize".
+- O trabalho dos clientes só entra como prova real, com autorização e com o facto confirmado no dia. Sem autorização, diz "um site que fiz".
+- Nunca prometer posições no Google. Nunca estrelas, avaliações ou resultados inventados.
+- Exemplos inventados (nomes, preços, conversas) dizem-se na legenda. Não imites apps de outras marcas.
+- A stack dele é Next.js, React e WordPress: código de outras linguagens não entra.
+- Um carrossel reescrito substitui o antigo: não se publicam duas versões do mesmo tema.
 
 ## Antes de mostrar
 
@@ -84,4 +121,6 @@ Só números e resultados que se possam provar. Gráficos sem dados reais levam 
 - [ ] Nada cortado, encostado ou por cima de caras e ecrãs
 - [ ] As letras certas carregaram, não uma do sistema
 - [ ] Nenhuma afirmação sem prova
+- [ ] A tira lê-se como uma só imagem, sem cortes entre slides
+- [ ] A capa é diferente das outras na grelha
 - [ ] Lembrar o Augusto de pedir autorização ao cliente, se aparecer o trabalho dele
