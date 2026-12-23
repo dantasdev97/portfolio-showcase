@@ -63,9 +63,10 @@ Pasta `trabalho/`. Todos os trabalhos usam a mesma estrutura de seis slides; mud
 - **O iPhone é sempre o 3D da cena** (`tipo:'telemovel'`), inclinado, com ecrã real. Nunca um telemóvel plano feito em CSS.
 - **Usa o design system do dantasdev.pt**: fundos `#090b0a`, `#f3f6f4` e `#00e660`, Funnel Display 600 nos títulos e Geist nos apoios (`letra:'site'` nos dados). As cores do cliente entram só nos ecrãs e nas peças.
 - **Peças prontas, não desenhadas à mão**: fotografias livres recortadas (Pexels, `tipo:'imagem'`) e materiais digitalizados (Poly Haven). Aponta a origem nos dados. Exemplo: `dados/mimiart.cjs`, com novelos e fio de lã (`tipo:'fio'`).
+- **Realista, mas em 3D**: parte de modelos 3D já feitos e com licença livre, não de formas simples nem de fotografias coladas. `modelos.js` + `modelos.cjs` tiram a roda e o carro do modelo "Car Concept" (repositório glTF-Sample-Assets da Khronos). A licença é CC BY 4.0: põe o autor na legenda.
 - **Fala de funcionalidades do sistema, nunca de preços**, nem no texto nem nos ecrãs. Numa loja: escolha, pagamento, email ao cliente e painel de gestão.
 - **Painel sem dados reais**: abre o projeto localmente, sem ligação à base de dados, com dados inventados.
-- **As peças 3D são do ramo do cliente.** Modelam-se de raiz e guardam-se num ficheiro próprio, como `pecas-carro.js` (chave, velocímetro, roda, carro, estrada). Basta um telemóvel por carrossel, se as peças contarem o resto.
+- **As peças 3D são do ramo do cliente.** Usa modelos já feitos sempre que existam; o que tiver de ser modelado segue o desenho de um objeto verdadeiro e fica num ficheiro próprio, como `pecas-carro.js` (chave, velocímetro, estrada). Basta um telemóvel por carrossel, se as peças contarem o resto.
 - Não mostres conteúdo de teste do site (artigos sem foto, dados impossíveis), nem prestações ou taxas de crédito.
 - Os ecrãs são do site real, nesse dia. A linha nunca tapa o título nem o preço que o ecrã mostra.
 - Só factos confirmados no site ou pelo Augusto. O carrossel conta o que o site faz, não resultados que ninguém mediu.

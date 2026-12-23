@@ -2,7 +2,7 @@
 const {chromium}=require('playwright'),{mkdirSync,writeFileSync,readFileSync}=require('node:fs'),{resolve,join,extname}=require('node:path');
 const [f,o]=process.argv.slice(2);if(!f||!o){console.error('Uso: node caso.cjs dados/<cliente>.cjs <pasta>');process.exit(1)}
 const D=require(resolve(f)),A=__dirname,b64=(p,t)=>`data:${t};base64,`+readFileSync(p).toString('base64');
-for(const q of[...D.objetos,...D.linhas])for(const k of['ecra','imagem','la'])if(q[k])q[k]=b64(resolve(A,q[k]),'image/'+extname(q[k]).slice(1));
+for(const q of[...D.objetos,...D.linhas])for(const k of['ecra','imagem','la','textura','carro'])if(q[k])q[k]=b64(resolve(A,q[k]),'image/'+extname(q[k]).slice(1));
 const css=`@font-face{font-family:FD;src:url(${b64(join(A,'../carrosseis/pecas/funnel-display.woff2'),'font/woff2')});font-weight:300 800}*{margin:0;box-sizing:border-box}body{position:relative;width:${D.slides.length*1080}px;height:1350px;overflow:hidden}.s{position:absolute;top:0;width:1080px;height:1350px}.s img{position:absolute;inset:0;width:1080px;height:1350px}
 @font-face{font-family:Geist;src:url(${b64(join(A,'../../../../src/assets/fonts/geist-latin.woff2'),'font/woff2')});font-weight:400 600}
 .t{position:absolute;font-family:FD;font-weight:500;line-height:1.02;letter-spacing:-.045em;white-space:nowrap}.n{font-weight:600;letter-spacing:-.065em;line-height:.8}.a{font-weight:400;letter-spacing:-.028em;line-height:1.16}${D.letra=='site'?'.t{font-weight:600;letter-spacing:-.036em;line-height:.98}.a{font-family:Geist;font-weight:400;letter-spacing:-.014em;line-height:1.3}':''}`;
