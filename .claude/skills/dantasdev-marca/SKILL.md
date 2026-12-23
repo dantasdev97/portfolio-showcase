@@ -80,6 +80,16 @@ Dentro de `trabalho/`:
 
 Só se mexeres no `cena.js`: numa pasta temporária, instala `three@0.170.0` e `esbuild@0.24.0` e volta a gerar o `cena.min.js`.
 
+## Posts com a cidade 3D
+
+Pasta `posts/`. Exemplo: `posts/processo.cjs`, os quatro passos do trabalho num percurso por uma cidade que vai crescendo. Gera-se com `cd trabalho && node caso.cjs ../posts/<nome>.cjs <pasta-de-saída>`.
+
+- A linha 3D é uma rua: vira nas esquinas (`rota`) e cada peça pousa no chão com `chao:1`.
+- `vazios` abre praças para as peças; `topo` impede os prédios de chegarem ao texto. Nenhum prédio tapa uma peça.
+- O número do passo vai no pino do mapa, nunca numa bola solta por cima do título.
+- A história está na cidade: baixa no princípio, em obras no passo 3, com as luzes acesas quando o site fica no ar.
+- Peças em `pecas-mapa.js`: cidade, pino, balão, planta, janela (com blocos em `falta`) e grua.
+
 ## Stories dos destaques
 
 Pasta `stories/`. Os textos dos seis destaques estão em `stories/textos.md`; já desenhados: `stories/como-faco.cjs`, `stories/dicas.cjs` e `stories/contacto.cjs`.
