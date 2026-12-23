@@ -62,7 +62,7 @@ Pasta `trabalho/`. Todos os trabalhos usam a mesma estrutura de seis slides; mud
 - **A linha 3D veste-se de cliente** (na barbearia, as riscas do poste; no stand, uma estrada com um carro a andar) e só fica verde no último slide, onde desenha o balão de conversa. Padrões novos entram em `PADRAO`, no `cena.js`.
 - **O iPhone é sempre o 3D da cena** (`tipo:'telemovel'`), inclinado, com ecrã real. Nunca um telemóvel plano feito em CSS.
 - **Usa o design system do dantasdev.pt**: fundos `#090b0a`, `#f3f6f4` e `#00e660`, Funnel Display 600 nos títulos e Geist nos apoios (`letra:'site'` nos dados). As cores do cliente entram só nos ecrãs e nas peças.
-- **Nada com aspeto de desenho feito à mão.** Quando uma fotografia servir melhor do que o 3D, usa só as que não pedem créditos (Pexels, `tipo:'imagem'`) e materiais em domínio público (Poly Haven, CC0). Aponta a origem nos dados. Exemplo: `dados/mimiart.cjs`, com novelos e fio de lã (`tipo:'fio'`).
+- **Nada com aspeto de desenho feito à mão.** Quando uma fotografia servir melhor do que o 3D, usa só as que não pedem créditos (Pexels, `tipo:'imagem'`) e materiais em domínio público (Poly Haven, CC0). Aponta a origem nos dados. Exemplo: `dados/mimiart.cjs`, com fio de lã (`tipo:'fio'`) e novelos 3D (`pecas-la.js`).
 - **Realista, em 3D e sem licenças a cumprir**: nada que obrigue a dar créditos ou a respeitar condições. Primeiro procura peças em domínio público (CC0); se não houver uma boa, modela de raiz, a partir do desenho de um objeto verdadeiro e com pormenor (relevo, parafusos, juntas, reflexos). Não uses formas simples nem fotografias coladas. Exemplo: `roda` e `carro` em `pecas-carro.js`.
 - **Fala de funcionalidades do sistema, nunca de preços**, nem no texto nem nos ecrãs. Numa loja: escolha, pagamento, email ao cliente e painel de gestão.
 - **Painel sem dados reais**: abre o projeto localmente, sem ligação à base de dados, com dados inventados.
@@ -79,6 +79,18 @@ Dentro de `trabalho/`:
 3. `node caso.cjs dados/<cliente>.cjs <pasta-de-saída>` gera os PNG e a tira.
 
 Só se mexeres no `cena.js`: numa pasta temporária, instala `three@0.170.0` e `esbuild@0.24.0` e volta a gerar o `cena.min.js`.
+
+## Stories dos destaques
+
+Pasta `stories/`. Os textos dos seis destaques estão em `stories/textos.md`; o primeiro desenhado é `stories/como-faco.cjs`.
+
+- Usam a cena 3D dos trabalhos, com `alto:1920` nos dados: `cd trabalho && node caso.cjs ../stories/<nome>.cjs <pasta-de-saída>`.
+- A linha verde 3D das capas atravessa todos os stories, e em cada um transforma-se no que o texto diz: balão, clipe, cabo do interruptor, seta.
+- Fundos alternados, preto e claro. Uma ideia por story: título até duas linhas e apoio até duas linhas.
+- Texto entre os 270 px de cima e os 380 px de baixo.
+- Nos títulos, evita palavras com «b» a meio («recebe»): o pé do «b» da Funnel Display lê-se como um ponto.
+- O último pede uma ação e deixa espaço para o autocolante do Instagram (link ou pergunta), com a linha a apontar para lá. Nunca desenhes um autocolante falso.
+- Peças do estúdio em `pecas-estudio.js`: degraus, folha, caneta, interruptor, seta.
 
 ## Peças soltas (estilo anterior)
 
