@@ -1,0 +1,28 @@
+import * as T from 'three';import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
+// 1 unidade = 100 px. Coordenadas dos dados em px, com o zero no canto superior esquerdo do carrossel.
+const U=100,VD='#00e05a';
+const V=(x,y,z=0)=>new T.Vector3(x/U,-y/U,z/U);
+const mt=(c,o={})=>new T.MeshPhysicalMaterial({color:c,roughness:.26,clearcoat:1,clearcoatRoughness:.12,envMapIntensity:.65,...o});
+const sh=o=>{o.castShadow=o.receiveShadow=true;return o};
+const ret=(w,h,r)=>{const s=new T.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.absarc(a-r,-b+r,r,-Math.PI/2,0);s.lineTo(a,b-r);s.absarc(a-r,b-r,r,0,Math.PI/2);s.lineTo(-a+r,b);s.absarc(-a+r,b-r,r,Math.PI/2,Math.PI);s.lineTo(-a,-b+r);s.absarc(-a+r,-b+r,r,Math.PI,1.5*Math.PI);return s};
+const carrega=u=>new Promise((ok,e)=>new T.TextureLoader().load(u,t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;ok(t)},0,e));
+async function ecra(src,fundo,hora){const i=new Image();i.src=src;await i.decode();const c=document.createElement('canvas');c.width=1179;c.height=2556;const g=c.getContext('2d');g.fillStyle=fundo;g.fillRect(0,0,1179,2556);g.drawImage(i,0,162,1179,i.height*1179/i.width);g.fillStyle='#0b0f0d';g.font='600 50px FD';g.fillText(hora,130,112);
+ g.lineWidth=5;g.strokeStyle='#0b0f0d';g.beginPath();g.roundRect(985,72,74,38,12);g.stroke();g.beginPath();g.roundRect(993,80,50,22,6);g.fill();[12,20,28,36].forEach((h,k)=>{g.beginPath();g.roundRect(890+k*17,110-h,11,h,4);g.fill()});
+ g.fillStyle='#000';g.beginPath();g.roundRect(402,38,375,110,55);g.fill();const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;return t}
+function telemovel(tex,L){const g=new T.Group(),w=L/U,h=w*2.07,r=w*.155,e=w*.085;
+ const c=new T.ExtrudeGeometry(ret(w-.1,h-.1,r),{depth:e,bevelEnabled:true,bevelSize:.05,bevelThickness:.07,bevelSegments:8,curveSegments:48});c.translate(0,0,-e);g.add(sh(new T.Mesh(c,mt('#3a403d',{metalness:.85,roughness:.32,envMapIntensity:1.3}))));
+ const p=new T.Mesh(new T.ShapeGeometry(ret(w-.06,h-.06,r),48),mt('#050706'));p.position.z=.075;g.add(p);
+ const sw=w*.925,sg=new T.ShapeGeometry(ret(sw,sw*2556/1179,r*.8),48),q=sg.attributes.position,uv=sg.attributes.uv;for(let i=0;i<q.count;i++)uv.setXY(i,q.getX(i)/sw+.5,q.getY(i)/(sw*2556/1179)+.5);
+ const s=new T.Mesh(sg,new T.MeshBasicMaterial({map:tex,toneMapped:false}));s.position.z=.09;g.add(s);return g}
+const PADRAO={ // cada cliente tem o seu: devolve uma imagem que se repete ao longo da linha
+ riscas:cs=>{const n=512,c=document.createElement('canvas');c.width=c.height=n;const d=c.getContext('2d').createImageData(n,n),q=cs.map(h=>new T.Color(h).getRGB({},T.SRGBColorSpace));for(let y=0;y<n;y++)for(let x=0;x<n;x++){const k=q[Math.floor(((x/n+y/n)%1)*q.length)],i=(y*n+x)*4;d.data.set([k.r*255,k.g*255,k.b*255,255],i)}c.getContext('2d').putImageData(d,0,0);return c},
+ liso:cs=>PADRAO.riscas([cs[0]])};
+window.faz=async D=>{await document.fonts.load('600 50px FD');const n=D.slides.length,s=new T.Scene();
+ const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(2);r.setSize(1080,1350);r.toneMapping=T.NeutralToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
+ s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.03).texture;
+ const W=n*10.8,l=new T.DirectionalLight('#fff',2);l.position.set(W/2-5,3,16);l.target.position.set(W/2,-6.75,0);s.add(l,l.target);l.castShadow=true;Object.assign(l.shadow.camera,{left:-W/2-4,right:W/2+4,top:11,bottom:-11,near:.1,far:60});l.shadow.mapSize.set(8192,2048);l.shadow.radius=5;l.shadow.bias=-.0006;l.shadow.normalBias=.03;
+ const chao=new T.Mesh(new T.PlaneGeometry(W+10,20),new T.ShadowMaterial({opacity:.2}));chao.position.set(W/2,-6.75,-2.6);chao.receiveShadow=true;s.add(chao);
+ for(const o of D.objetos){let g;if(o.tipo=='telemovel')g=telemovel(await ecra(o.ecra,o.fundo,o.hora),o.largura);if(o.tipo=='bola')g=sh(new T.Mesh(new T.SphereGeometry(o.raio/U,48,48),mt(o.cor)));g.position.copy(V(o.x,o.y,o.z||0));if(o.roda)g.rotation.set(...o.roda.map(a=>a*Math.PI/180));s.add(g)}
+ for(const f of D.linhas){const c=new T.CatmullRomCurve3(f.pontos.map(p=>V(...p)),false,'centripetal');c.arcLengthDivisions=4000;const L=c.getLength(),R=(f.raio||36)/U,g=new T.TubeGeometry(c,Math.round(L*24),R,40);let m;
+  if(f.padrao){const t=new T.CanvasTexture(PADRAO[f.padrao](f.cores));t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;t.repeat.set(Math.round(L/((f.passo||230)/U)),1);m=mt('#cfcfcf',{map:t,envMapIntensity:.5,clearcoat:.7,toneMapped:false})}else m=mt(f.cor||VD);s.add(sh(new T.Mesh(g,m)))}
+ const c=new T.OrthographicCamera(0,10.8,0,-13.5,.1,100);c.position.z=40;const out=[];for(let i=0;i<n;i++){c.left=i*10.8;c.right=c.left+10.8;c.updateProjectionMatrix();r.render(s,c);out.push(r.domElement.toDataURL())}return out};

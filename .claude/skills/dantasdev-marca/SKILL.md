@@ -46,6 +46,32 @@ Entrega os PNG numerados, um zip e uma legenda pronta a colar. A tira é só par
 - Nada de ruído atrás do texto. Nada de ícones genéricos (cadeado, calendário) como peça principal.
 - A linha contínua e as cores encaixam ao pixel entre slides. Texto nenhum toca na linha nem na curva.
 
+## Mostrar um trabalho (molde fixo)
+
+Pasta `trabalho/`. Todos os trabalhos usam a mesma estrutura de seis slides; muda o cliente. Exemplo: `dados/barbearia-of-brothers.cjs`.
+
+| Slide | Papel | Fundo |
+| --- | --- | --- |
+| 1 | Um facto curioso do site, com o telemóvel | cor do cliente |
+| 2 | O que o negócio tem de especial, em números | claro |
+| 3 | O que o cliente dele encontra primeiro | preto |
+| 4 | A funcionalidade mais original | cor do cliente |
+| 5 | O que não se vê: três factos simples | claro |
+| 6 | A pergunta passa para quem lê, com o convite | preto e verde |
+
+- **A linha 3D veste-se de cliente** (na barbearia, as riscas do poste) e só fica verde no último slide, onde desenha o balão de conversa. Padrões novos entram em `PADRAO`, no `cena.js`.
+- Os ecrãs são do site real, nesse dia. A linha nunca tapa o título nem o preço que o ecrã mostra.
+- Só factos confirmados no site ou pelo Augusto. O carrossel conta o que o site faz, não resultados que ninguém mediu.
+- Fala-se ao dono de negócio que lê, não aos clientes do cliente.
+- Confirma a autorização do cliente antes de publicar.
+
+Dentro de `trabalho/`:
+1. `node ecras.cjs https://site nome / /pagina:200` fotografa as páginas (o número é quanto descer).
+2. Copia o ficheiro de dados, muda textos, ecrãs, cor e padrão.
+3. `node caso.cjs dados/<cliente>.cjs <pasta-de-saída>` gera os PNG e a tira.
+
+Só se mexeres no `cena.js`: numa pasta temporária, instala `three@0.170.0` e `esbuild@0.24.0` e volta a gerar o `cena.min.js`.
+
 ## Peças soltas (estilo anterior)
 
 Copia `modelo.html`, fica só com as secções de que precisas e exporta com `node .claude/skills/dantasdev-marca/exportar.cjs <ficheiro.html> <pasta-de-saída>`. Cada `<section class="p">` é uma imagem.
