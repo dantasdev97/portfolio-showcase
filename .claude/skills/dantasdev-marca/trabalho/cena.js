@@ -1,4 +1,6 @@
 import * as T from 'three';import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
+import {roda,chave,velocimetro,carro,estrada} from './pecas-carro.js';
+const PECAS={roda,chave,velocimetro,carro};
 // 1 unidade = 100 px. Coordenadas dos dados em px, com o zero no canto superior esquerdo do carrossel.
 const U=100,VD='#00e05a';
 const V=(x,y,z=0)=>new T.Vector3(x/U,-y/U,z/U);
@@ -22,7 +24,8 @@ window.faz=async D=>{await document.fonts.load('600 50px FD');const n=D.slides.l
  s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.03).texture;
  const W=n*10.8,l=new T.DirectionalLight('#fff',2);l.position.set(W/2-5,3,16);l.target.position.set(W/2,-6.75,0);s.add(l,l.target);l.castShadow=true;Object.assign(l.shadow.camera,{left:-W/2-4,right:W/2+4,top:11,bottom:-11,near:.1,far:60});l.shadow.mapSize.set(8192,2048);l.shadow.radius=5;l.shadow.bias=-.0006;l.shadow.normalBias=.03;
  const chao=new T.Mesh(new T.PlaneGeometry(W+10,20),new T.ShadowMaterial({opacity:.2}));chao.position.set(W/2,-6.75,-2.6);chao.receiveShadow=true;s.add(chao);
- for(const o of D.objetos){let g;if(o.tipo=='telemovel')g=telemovel(await ecra(o.ecra,o.fundo,o.hora),o.largura);if(o.tipo=='bola')g=sh(new T.Mesh(new T.SphereGeometry(o.raio/U,48,48),mt(o.cor)));g.position.copy(V(o.x,o.y,o.z||0));if(o.roda)g.rotation.set(...o.roda.map(a=>a*Math.PI/180));s.add(g)}
- for(const f of D.linhas){const c=new T.CatmullRomCurve3(f.pontos.map(p=>V(...p)),false,'centripetal');c.arcLengthDivisions=4000;const L=c.getLength(),R=(f.raio||36)/U,g=new T.TubeGeometry(c,Math.round(L*24),R,40);let m;
+ for(const o of D.objetos){let g;if(o.tipo=='telemovel')g=telemovel(await ecra(o.ecra,o.fundo,o.hora),o.largura);if(o.tipo=='bola')g=sh(new T.Mesh(new T.SphereGeometry(o.raio/U,48,48),mt(o.cor)));if(PECAS[o.tipo])g=PECAS[o.tipo](o);if(o.escala&&o.tipo!='carro')g.scale.multiplyScalar(o.escala);g.position.copy(V(o.x||0,o.y||0,o.z||0));if(o.roda)g.rotation.set(...o.roda.map(a=>a*Math.PI/180));s.add(g)}
+ for(const f of D.linhas){const c=new T.CatmullRomCurve3(f.pontos.map(p=>V(...p)),false,'centripetal');c.arcLengthDivisions=4000;if(f.tipo=='estrada'){s.add(estrada(c,f));for(const k of f.carros||[]){const q=c.getSpacedPoints(4000),X=k.x/U,Y=-k.y/U;let b=0;q.forEach((p,i)=>{if((p.x-X)**2+(p.y-Y)**2<(q[b].x-X)**2+(q[b].y-Y)**2)b=i});const t=c.getTangentAt(b/4000),g=carro(k);g.position.copy(q[b]);g.position.z+=.08;g.traverse(o=>{o.castShadow=false});const e=k.escala||1,m=new T.Mesh(new T.ShapeGeometry(ret(2.8*e,1.2*e,.4*e)),new T.MeshBasicMaterial({color:'#000',transparent:true,opacity:.35}));m.rotation.z=Math.atan2(t.y,t.x);m.position.set(q[b].x+.07,q[b].y-.12,q[b].z+.07);s.add(m);const h=new T.Group();g.rotation.set(0,0,Math.atan2(t.y,t.x));h.add(g);s.add(h)}continue}
+  const L=c.getLength(),R=(f.raio||36)/U,g=new T.TubeGeometry(c,Math.round(L*24),R,40);let m;
   if(f.padrao){const t=new T.CanvasTexture(PADRAO[f.padrao](f.cores));t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;t.repeat.set(Math.round(L/((f.passo||230)/U)),1);m=mt('#cfcfcf',{map:t,envMapIntensity:.5,clearcoat:.7,toneMapped:false})}else m=mt(f.cor||VD);s.add(sh(new T.Mesh(g,m)))}
  const c=new T.OrthographicCamera(0,10.8,0,-13.5,.1,100);c.position.z=40;const out=[];for(let i=0;i<n;i++){c.left=i*10.8;c.right=c.left+10.8;c.updateProjectionMatrix();r.render(s,c);out.push(r.domElement.toDataURL())}return out};
