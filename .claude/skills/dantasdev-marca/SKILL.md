@@ -60,6 +60,9 @@ Pasta `trabalho/`. Todos os trabalhos usam a mesma estrutura de seis slides; mud
 | 6 | A pergunta passa para quem lê, com o convite | preto e verde |
 
 - **A linha 3D veste-se de cliente** (na barbearia, as riscas do poste; no stand, uma estrada com um carro a andar) e só fica verde no último slide, onde desenha o balão de conversa. Padrões novos entram em `PADRAO`, no `cena.js`.
+- **Cada cliente tem a sua cara.** Não repitas a técnica do trabalho anterior: barbearia e stand são 3D; a MimiArt é costura (`bordado/`: musselina, nome bordado, pesponto, botões e agulha). O que se mantém é a ordem dos slides, a letra e o fecho em verde.
+- **Fala de funcionalidades do sistema, nunca de preços**, nem no texto nem nos ecrãs. O site aparece num iPhone com o ecrã real, não com recortes dos produtos.
+- Para o bordado: `python3 bordado/mimiart.py <pasta>` e depois `node bordado/compor.cjs <pasta>` (precisa de numpy, scipy e pillow).
 - **As peças 3D são do ramo do cliente.** Modelam-se de raiz e guardam-se num ficheiro próprio, como `pecas-carro.js` (chave, velocímetro, roda, carro, estrada). Basta um telemóvel por carrossel, se as peças contarem o resto.
 - Não mostres conteúdo de teste do site (artigos sem foto, dados impossíveis), nem prestações ou taxas de crédito.
 - Os ecrãs são do site real, nesse dia. A linha nunca tapa o título nem o preço que o ecrã mostra.
