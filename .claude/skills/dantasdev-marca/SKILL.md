@@ -87,6 +87,7 @@ Pasta `stories/`. Os textos dos seis destaques estão em `stories/textos.md`; j�
 - Usam a cena 3D dos trabalhos, com `alto:1920` nos dados: `cd trabalho && node caso.cjs ../stories/<nome>.cjs <pasta-de-saída>`.
 - A linha verde 3D das capas atravessa todos os stories, e em cada um transforma-se no que o texto diz: balão, clipe, cabo do interruptor, seta.
 - Fundos alternados, preto e claro. Uma ideia por story: título até duas linhas e apoio até duas linhas.
+- O fio entra mesmo nas peças: tem tomada, argola ou furo, e os pontos calculam-se a partir da peça já rodada (`porta`, em `dicas.cjs`). Nunca passa só por trás nem tapa a peça principal.
 - Texto entre os 270 px de cima e os 380 px de baixo.
 - Nos títulos, evita palavras com «b» a meio («recebe»): o pé do «b» da Funnel Display lê-se como um ponto.
 - O último pede uma ação e deixa espaço para o autocolante do Instagram (link ou pergunta), com a linha a apontar para lá. Nunca desenhes um autocolante falso.
