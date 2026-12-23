@@ -5,13 +5,13 @@ description: Marca dantasdev (Augusto Dantas, web designer em Leiria). Usar semp
 
 # Marca dantasdev
 
-Fundo quase preto, letra grande, um só toque de verde e o trabalho dos clientes a dar a cor.
+Estilo Apple: fundo quase preto, uma frase curta ao centro e um só objeto grande por imagem (um iPhone, um painel de vidro ou um número).
 
 ## Fazer um post
 
 1. Se houver uma imagem de referência, tira dela só a estrutura: composição, escala da letra, ritmo. Nunca as fotos, os textos ou o logótipo.
 2. Escolhe a ideia de cada imagem antes de desenhar. Uma ideia por imagem.
-3. Copia `modelo.html` com outro nome dentro desta pasta e troca o conteúdo. Cada `<section class="p">` é uma imagem. Noutra pasta, corrige os caminhos relativos.
+3. Copia `modelo.html` com outro nome dentro desta pasta, fica só com as secções de que precisas e troca o conteúdo. Cada `<section class="p">` é uma imagem e o comentário por cima diz qual é. O estilo está em `estilo.css`.
 4. Exporta: `node .claude/skills/dantasdev-marca/exportar.cjs <ficheiro.html> <pasta-de-saída>`. Avisa se algum texto sair da imagem ou se faltar um ficheiro.
 5. Abre cada PNG e revê com a lista no fim. Só depois mostra.
 
@@ -40,14 +40,24 @@ Entrega os PNG numerados, um zip e uma legenda pronta a colar. Não guardes as p
 
 Kromacar `#7494a7`, Barbearia Of Brothers `#d18426`, MimiArt `#c8989d`: só nas peças desse projeto. Um projeto novo traz a cor da marca do cliente.
 
-Sem degradês decorativos, sem brilhos, sem roxo. O logótipo antigo é roxo: não usar.
+Vidro (`vidro`, `nt`, `tl`) só em painéis sobre o fundo escuro. Sem degradês coloridos, sem roxo. O logótipo antigo é roxo: não usar.
 
 ## Letra
 
 - **Funnel Display 600** para títulos e números. **Geist 400 e 600** para o resto. Estão em `src/assets/fonts/`.
-- Abertura 128 a 172 px, título 96 a 116 px, texto 44 px. Nada abaixo de 36 px.
-- À esquerda, letras juntas, linhas apertadas. Maiúscula só no início da frase.
+- Título 98 a 136 px, até duas linhas, texto 46 px. Nada abaixo de 36 px, exceto dentro de capturas de sites.
+- Ao centro, letras juntas, linhas apertadas. Maiúscula só no início da frase.
 - As letras do repositório são versões reduzidas: não têm o carácter de seta. Desenha setas em SVG, como no modelo.
+
+## iPhone
+
+O bloco `<div class="ip">` é a moldura. Muda-se só o que vem depois da ilha (`il`).
+
+- Ecrã escuro com conversa: `nav`, `pg` (pergunta), `rp` ou `pe` (resposta), `cd` (cartão).
+- Site verdadeiro: `<div class="ip claro" style="--ec:<cor do topo do site>">` e uma captura com 820 px de largura.
+- Ecrã bloqueado com notificações: `ip fecho`.
+- Tamanho com `--z` (1 é 860 px de largura). O telemóvel sai pelo fundo da imagem.
+- Um cartão verde que sai do telemóvel: `salta`, no máximo um por imagem.
 
 ## Voz
 
@@ -62,10 +72,11 @@ Só números e resultados que se possam provar. Gráficos sem dados reais levam 
 
 - **Sem marca de água:** nem nome, nem foto, nem logótipo, nem contagem de páginas. `dantasdev.pt` só na última imagem, como contacto.
 - A primeira imagem prende: uma situação que o cliente reconhece, não uma definição.
-- Cada imagem do carrossel tem uma forma diferente: pesquisa, gráfico, trabalho real, lista. Nunca só texto em todas.
+- Cada imagem do carrossel tem um objeto diferente: conversa, notificações, gráfico, trabalho real, lista. Nunca só texto em todas.
 - O conteúdo ocupa pelo menos três quartos da altura. Espaço vazio só se for intencional.
 - A última imagem é um convite simples, em fundo verde. No máximo um fundo verde por carrossel.
-- Trabalho real em telemóveis (`public/img/*-1280.webp`) e fotos verdadeiras. Nada de imagens de banco.
+- Trabalho real dentro do iPhone, com as capturas de `ecras/`, sobre a cor do cliente. Fotos verdadeiras, nada de imagens de banco.
+- Conversas, notificações e preços inventados são exemplos: diz isso na legenda e não imites apps de outras marcas.
 
 ## Antes de mostrar
 
