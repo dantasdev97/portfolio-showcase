@@ -1,2 +1,0 @@
-// node modelos.cjs <CarConcept.glb> <modelos.min.js> <pasta de saída>
-const{chromium}=require('playwright'),fs=require('fs'),[,,glb,js,out]=process.argv;(async()=>{const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.log('erro',e.message));await p.setContent('<body></body>');await p.addScriptTag({path:js});const r=await p.evaluate(d=>modelo(d),fs.readFileSync(glb).toString('base64'));console.log(JSON.stringify(r.info));for(const k of['roda','carro'])fs.writeFileSync(`${out}/${k}.png`,Buffer.from(r[k].split(',')[1],'base64'));await b.close()})()
