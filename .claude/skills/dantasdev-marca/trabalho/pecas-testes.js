@@ -1,8 +1,8 @@
 // Peças 3D do destaque "Dicas", de autoria própria. 1 unidade = 100 px.
 import * as T from 'three';import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';import{pl,M,pilula,torno}from'./pecas-estudio.js';
-const U=100,aco=(o={})=>pl('#d3dad7',{metalness:1,roughness:.2,envMapIntensity:1.15,...o}),preto=(o={})=>pl('#141b18',{roughness:.34,...o});
-const tela=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;return t};
-const frente=o=>{o.rotation.x=Math.PI/2;return o};
+const U=100;export const aco=(o={})=>pl('#d3dad7',{metalness:1,roughness:.2,envMapIntensity:1.15,...o}),preto=(o={})=>pl('#141b18',{roughness:.34,...o});
+export const tela=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;return t};
+export const frente=o=>{o.rotation.x=Math.PI/2;return o};
 // luz de painel com número. portas: ângulos onde o cabo entra; vazia: ângulo de uma tomada sem cabo; fio: raio do cabo em px
 export function luz({raio,numero,acesa,portas=[],vazia,fio=34}){const g=new T.Group(),k=fio/raio;
  g.add(frente(torno([[0,-.44],[.93,-.44],[.99,-.38],[1,-.3],[1,.26],[.985,.34],[.94,.4],[.86,.41]],preto(),140)),frente(torno([[.915,.34],[.92,.45],[.895,.52],[.845,.55],[.8,.53],[.775,.46],[.765,.34]],aco({roughness:.14}),140)));

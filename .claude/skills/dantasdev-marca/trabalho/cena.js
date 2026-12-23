@@ -1,7 +1,7 @@
 import * as T from 'three';import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import{chave,velocimetro,estrada,roda,carro}from'./pecas-carro.js';
-import{novelo}from'./pecas-la.js';import{degraus,folha,caneta,interruptor,seta}from'./pecas-estudio.js';import*as testes from'./pecas-testes.js';
-const PECAS={chave,velocimetro,roda,carro,novelo,degraus,folha,caneta,interruptor,seta,...testes};
+import{novelo}from'./pecas-la.js';import{degraus,folha,caneta,interruptor,seta}from'./pecas-estudio.js';import*as testes from'./pecas-testes.js';import*as contacto from'./pecas-contacto.js';
+const PECAS={chave,velocimetro,roda,carro,novelo,degraus,folha,caneta,interruptor,seta,...testes,...contacto};
 // 1 unidade = 100 px. Coordenadas dos dados em px, com o zero no canto superior esquerdo do carrossel.
 const U=100,VD='#00e05a';
 const V=(x,y,z=0)=>new T.Vector3(x/U,-y/U,z/U);

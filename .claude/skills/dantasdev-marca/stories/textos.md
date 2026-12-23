@@ -55,10 +55,10 @@ Autocolante: perguntas, por baixo da ficha, no 5. «Florista em Leiria» é uma 
 
 Autocolante: pergunta, no 6. Faltam respostas do Augusto: prazo, de quem fica o domínio, alterações depois de publicado.
 
-## 6. Contacto
+## 6. Contacto (desenhado)
 
 1. **Fala sempre com quem faz.** Sou eu que leio, respondo e construo.
-2. **Basta dizer-me três coisas.** O que faz, onde trabalha e o que quer que o site resolva.
+2. **Basta dizer-me três coisas.** O resto pergunto eu. Nas etiquetas: O que faz, Onde trabalha, O que quer resolver.
 3. **Escreva-me.** Por WhatsApp ou pelo site. O orçamento é sem compromisso.
 
-Autocolante: link do WhatsApp e link do dantasdev.pt, no 3.
+Autocolantes: link do WhatsApp e link do dantasdev.pt, por baixo da lata, no 3.
