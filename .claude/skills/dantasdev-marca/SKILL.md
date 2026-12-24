@@ -126,23 +126,26 @@ Regras deste cenário:
 - Nada de preços nos ecrãs reais: tapam-se em `site(imagem, [[x, y, largura, altura]])`.
 - O «b» da Funnel Display a meio da palavra perde o pé (`semPe`), senão lê-se um ponto.
 
-### Texto animado com voz (`videos/mes/`)
+### Texto animado (`videos/mes/`)
 
-«Trabalhou o mês inteiro»: 12 cenas, 36 segundos, feito em Remotion. É o molde para Reels de motion design. O Remotion é gratuito para uma pessoa ou empresas até três; a licença é dele.
+«Trabalhou o mês inteiro»: 12 cenas, 36 segundos, feito em Remotion, só com música e efeitos. É o molde para Reels de motion design. O Remotion é gratuito para uma pessoa ou empresas até três; a licença é dele.
 
-1. `npm i --ignore-scripts` e `python3 prepara.py`, `python3 fonte.py` (precisa de `fonttools`).
-2. As duas cenas da loja em 3D saem de `videos/estore/mes3d.js`, para `public/3d/` (`fecha` 0–60, `aberto` 0–70).
-3. `voz.py` e `voz2.py` geram uma **voz provisória** (Piper, português de Portugal, gravações CC0); `som.py` faz a música, os efeitos e a mistura. Nada tem direitos de terceiros.
-4. `node faz.mjs junta`, depois `node faz.mjs fotos .4 <pasta> 0,40,320` para provas ou `node faz.mjs troco 0 539 <pasta>` para os fotogramas.
+1. `npm i --ignore-scripts`, `python3 fonte.py` (precisa de `fonttools`).
+2. As duas cenas da loja em 3D saem de `videos/estore/mes3d.js`, para `public/3d/`: `mes3d.cjs` faz os fotogramas (`fecha` 0–60, `aberto` 0–70) e `mes3dsub.cjs` os quartos de fotograma dos trechos rápidos (11–40 e 0–30, passo .25). Depois, `python3 prepara.py`.
+3. `python3 musica.py` compõe a música e os efeitos. Nada tem direitos de terceiros. O fim liga ao início também no som.
+4. `node faz.mjs junta`. Provas: `node faz.mjs lista .4 <pasta> tabela.json 0 99`, em que a tabela é a lista de fotogramas a ver.
+5. Final a 60 por segundo, com desfoque de movimento verdadeiro: um passe pequeno (`lista .2`) do vídeo inteiro, `mede.py` decide quantas posições cada fotograma precisa, `lista 1` gera-as e `funde.py` junta-as em luz linear.
 
 Regras deste molde:
 
-- 120 batidas por minuto: 15 fotogramas por batida. Cortes, toques e palavras caem na batida, e a palavra entra quando a voz a diz.
+- **Cada fotograma depende só do seu número.** Sem relógio nem acaso; o 42 sai sempre igual.
+- 120 batidas por minuto: 15 fotogramas (a 30 por segundo) por batida, 60 por compasso. `src/tempo.mjs` liga o tempo das cenas à música: para mudar o ritmo mexe-se ali, não nas cenas.
+- As duas viragens caem no primeiro tempo de um compasso, depois de meio tempo de silêncio.
 - O título enche a largura (`cabe`), cada letra sobe de trás de uma máscara com mola.
 - **Um elemento passa de cena para cena**: o cartão «Porta aberta» abre-se e é a loja; o relógio enche-se de verde e é a placa ABERTO; o telemóvel é o mesmo em cinco cenas.
 - 2.5D em tudo; 3D a sério só em um ou dois momentos.
 - Um verde por cena. Quando aparece outro, o primeiro apaga-se.
-- O último fotograma liga ao primeiro.
+- Se houver voz, `voz.py`, `voz2.py` e `som.py` fazem uma provisória (Piper, português de Portugal, gravações CC0). A final deve ser gravada por uma pessoa.
 
 Os princípios de ritmo vêm da skill `motion-design` da LottieFiles (licença MIT, github.com/LottieFiles/motion-design-skill).
 

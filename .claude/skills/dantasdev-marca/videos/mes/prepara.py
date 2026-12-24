@@ -11,3 +11,7 @@ for n,o,t in(('barbearia-of-brothers','barbearia',[(20,155,290,46)]),('mimiart',
         c=Image.new('RGB',(820,1633));c.paste(i.crop((0,0,820,1465)),(0,0));c.paste(i.crop((0,1607,820,1775)),(0,1465));i=c;o='kromacar2'
     i.save(O+o+'.jpg',quality=93)
 random.seed(4);n=Image.new('L',(360,360));n.putdata([random.randint(90,165) for _ in range(360*360)]);n.save(O+'grao.png')
+# fundos desfocados de antemão: em direto, cada fotograma demorava dez vezes mais
+from PIL import ImageFilter
+for a,b,r in(('fecha-059','fecha-desf',16),('aberto-069','aberto-desf',14)):
+    if os.path.exists(O+f'3d/{a}.jpg'):Image.open(O+f'3d/{a}.jpg').filter(ImageFilter.GaussianBlur(r)).save(O+f'3d/{b}.jpg',quality=93)
