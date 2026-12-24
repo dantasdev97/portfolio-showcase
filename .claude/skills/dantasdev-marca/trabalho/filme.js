@@ -1,0 +1,33 @@
+// Vídeos verticais com a cidade 3D: window.filme(dados) monta a cena, window.quadro(t) devolve o fotograma do segundo t.
+import * as T from 'three';import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';import{cidade}from'./pecas-mapa.js';
+const U=100,S=1080,A=1920,lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k;
+// ritmo da marca: entradas que travam, saídas que aceleram, viagens suaves dos dois lados, e só um toque de elástico nas peças
+const sai=k=>1-Math.pow(1-lim(k),4),entra=k=>lim(k)**3,vai=k=>(k=lim(k))<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,salta=(k,s=1.15)=>(k=lim(k))>=1?1:1+(s+1)*(k-1)**3+s*(k-1)**2;
+export function iniciaFilme(PECAS){window.filme=async D=>{await Promise.all(['600 50px FD','400 50px Geist','600 50px Geist'].map(f=>document.fonts.load(f)));
+ const s=new T.Scene(),r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(D.nitidez||2);r.setSize(S,A);r.toneMapping=T.NeutralToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.03).texture;
+ const l=new T.DirectionalLight('#fff',2),m=(A/2-D.desce)/U,LX=D.luz||[-10,9.75,10.5];s.add(l,l.target);l.castShadow=true;Object.assign(l.shadow.camera,{left:-13,right:13,top:15,bottom:-15,near:.1,far:60});l.shadow.mapSize.set(4096,4096);l.shadow.radius=5;l.shadow.bias=-.0006;l.shadow.normalBias=.03;
+ const cid=cidade({...D.cidade,filme:1,perto:13});s.add(cid.grupo);const ob=D.objetos.map(o=>{const g=PECAS[o.tipo]({...o,chega:o.chega,solta:o.tipo=='grua'});if(o.escala)g.scale.multiplyScalar(o.escala);const v=cid.poe(g,o.x,o.y,o.ergue,o.vira);return{o,g,v}});
+ s.traverse(o=>{if(o.material)o.material.fog=!!o.material.userData.cidade;o.frustumCulled=true});
+ const c=new T.OrthographicCamera(0,1,1,0,.1,100);c.position.z=40;const q=document.createElement('canvas');q.width=S;q.height=A;const x=q.getContext('2d',{alpha:false}),I=D.inicio,PAN=D.viagem||.9;
+ const texto=(t,i)=>{const a=t-I[i]-(i?.12:-.1),fim=(I[i+1]??1e9)-PAN/2-.02,f=entra((t-fim)/.24);if(a<0||f>=1)return;const d=D.slides[i];x.save();x.globalAlpha=1-f;x.translate(0,-30*f);x.textBaseline='alphabetic';
+  for(const e of d.textos)for(const L of e.t.split('<br>')){const n=e.n||0,h=e.s*(e.c?1.3:.98),y=e.y+(e._||0),z=a-(e.c?.3:0)-(e._||0)/h*.09,u=sai(z/.62);e._=(e._||0)+h;x.font=e.c?`${e.selo?600:400} ${e.s}px Geist`:`600 ${e.s}px FD`;x.letterSpacing=(e.c?-.014:-.036)*e.s+'px';x.save();
+   if(e.c){x.globalAlpha=(1-f)*lim(z/.35);x.translate(0,24*(1-u))}else{x.beginPath();x.rect(0,y-e.s*.12,S,e.s*1.2);x.clip();x.translate(0,(1-u)*e.s*1.15)}
+   if(e.selo){const w=x.measureText(L).width,b=e.s*.42,k2=salta(z/.45);x.translate(56,y+e.s*.65);x.scale(k2,k2);x.translate(-56,-y-e.s*.65);x.fillStyle='#00e660';x.beginPath();x.roundRect(56,y-e.s*.1,w+2*b,e.s*1.5,e.s*.6);x.fill();x.fillStyle='#071210';x.fillText(L,56+b,y+e.s*1.0)}else{x.fillStyle=e.cor||d.cor;x.fillText(L,56,y+e.s*(e.c?1.0:.86))}x.restore()}
+  for(const e of d.textos)e._=0;x.restore()};
+ window.quadro=t=>{ // câmara: viagem entre slides, afasta-se um pouco a meio e aproxima-se devagar quando pára
+  let i=0;while(i+1<I.length&&t>=I[i+1]-PAN/2)i++;const v=i?lim((t-I[i]+PAN/2)/PAN):1,k=vai(v),pos=i?i-1+k:0,a=Math.max(0,i-1),b=i,ini=I[b]+PAN/2,dur=(I[b+1]??D.fim)-PAN/2-ini,h0=.022,zo=v<1?mix(h0,0,k)-.075*Math.sin(Math.PI*k):h0*lim((t-ini)/dur);
+  const Z=1+zo,cx=pos*10.8+5.4,cy=-m,fy=-(1000/U),w=5.4/Z,y0=fy+(cy-fy)/Z,h=A/200/Z;Object.assign(c,{left:cx-w,right:cx+w,top:y0+h,bottom:y0-h});c.updateProjectionMatrix();const px=Math.round(pos*2)/2*10.8+5.4;l.position.set(px+LX[0],LX[1]-m,LX[2]);l.target.position.set(px,-m,0);
+  const ac=D.acende,corte=i?lim((b*10.8-c.left)/(c.right-c.left))*S:0; // onde uma cor acaba e a outra começa, como no carrossel
+  // linha
+  let X=D.linha[0][1];for(let e=1;e<D.linha.length;e++){const[t0,x0]=D.linha[e-1],[t1,x1]=D.linha[e];if(t>=t0)X=x0==x1?x0:mix(x0,x1,vai((t-t0)/(t1-t0)))}const pt=cid.desenha(X);
+  // prédios: levantam-se à frente da linha, os mais próximos primeiro
+  const fr=Math.max((X+D.cidade.avanco)/U,D.abre(t));for(const d of cid.predios){const u=salta((fr-d.x)/3.4,.9);d.o.visible=u>.01;d.o.scale.y=Math.max(u,.01);d.o.position.y=.09+d.y*u}
+  for(const{o,g,v}of ob){const z=t-o.em;v.visible=z>0;if(z<=0)continue;v.scale.setScalar(1);v.position.y=0;
+   if(o.tipo=='balao'){v.scale.setScalar(Math.max(.001,salta(z/.55,1.5)));if(g.userData.pontos)g.userData.pontos.forEach((b,e)=>{b.userData.y??=b.position.y;const f=((z-.7-e*.16)%1.5)/.5;b.position.y=b.userData.y+(z>.7+e*.16&&f<1?Math.sin(Math.PI*f)*.3:0)})}
+   if(o.tipo=='pino'){const q=.3,u=lim(z/q),a=lim((z-q)/.42),e=Math.sin(a*Math.PI*2)*Math.exp(-3*a)*.13;v.position.y=.3+(1-u*u)*1.9;v.scale.set(1+e*.8,1-e,1+e*.8);if(u<1)v.scale.multiplyScalar(mix(.35,1,sai(u)))}
+   if(o.tipo=='planta')g.userData.abre(mix(.02,1,vai((z-.12)/.8))),v.scale.setScalar(Math.max(.001,salta(z/.35,.6)));
+   if(o.tipo=='janela'){v.scale.setScalar(Math.max(.001,salta(z/.55,.8)));Object.entries(g.userData.blocos).forEach(([n,b],e)=>{const T0=o.chega?.[n];if(n==D.ica&&T0){const f=vai((t-T0[0])/(T0[1]-T0[0]));b.userData.p??=b.position.clone();b.position.copy(b.userData.p);b.position.y+=1.02*(1-f);b.position.z+=.3*(1-f);b.rotation.z=Math.sin(t*3.1)*.045*(1-f);b.scale.setScalar(Math.max(.001,sai((t-T0[2])/.3)));return}const d=T0?t-T0:z-.22-e*.05;b.visible=d>0;b.scale.setScalar(Math.max(.001,salta(d/.4,1.4)))})}
+   if(o.tipo=='grua')v.scale.set(mix(.7,1,sai(z/.5)),Math.max(.001,sai(z/.6)),mix(.7,1,sai(z/.5)))}
+  s.updateMatrixWorld(true);const gr=ob.find(e=>e.o.tipo=='grua'),ja=ob.find(e=>e.o.chega);if(gr&&ja&&gr.v.visible){const b=ja.g.userData.blocos[D.ica],T0=ja.o.chega[D.ica],u=vai((t-T0[1]-.12)/.7),P=(x,y)=>gr.g.worldToLocal(b.localToWorld(new T.Vector3(x,y,.02))),p=P(0,.7).add(new T.Vector3(0,.62+u*1.15,0));gr.g.userData.segura(p,u>0?p.clone().add(new T.Vector3(-.4,-.62,0)):P(-.8,.7),u>0?p.clone().add(new T.Vector3(.4,-.62,0)):P(.8,.7),t>T0[2]&&u<=0)}
+  r.setScissorTest(true);r.shadowMap.autoUpdate=true;const n=Math.round(corte);for(const[e,x0,x1]of[[a,0,n],[b,n,S]]){if(x1<=x0)continue;cid.mistura(e,e,0,s,[sai((t-ac[0])/ac[1]),e==ac[2]?lim((t-ac[0])/.2):0]);r.setScissor(x0,0,x1-x0,A);r.render(s,c);r.shadowMap.autoUpdate=false;x.fillStyle=D.slides[e].fundo;x.fillRect(x0,0,x1-x0,A)}
+  x.imageSmoothingQuality='high';x.drawImage(r.domElement,0,0,S,A);for(const[e,x0,x1]of b?[[b-1,0,n],[b,n,S]]:[[0,0,S]]){x.save();x.beginPath();x.rect(x0,0,x1-x0,A);x.clip();texto(t,e);x.restore()}return q.toDataURL('image/jpeg',.96)};return true}}

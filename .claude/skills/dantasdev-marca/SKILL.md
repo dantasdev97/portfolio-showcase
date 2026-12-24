@@ -90,6 +90,26 @@ Pasta `posts/`. Exemplo: `posts/processo.cjs`, os quatro passos do trabalho num 
 - A história está na cidade: baixa no princípio, em obras no passo 3, com as luzes acesas quando o site fica no ar.
 - Peças em `pecas-mapa.js`: cidade, pino, balão, planta, janela (com blocos em `falta`) e grua.
 
+## Vídeos (Reels)
+
+Pasta `videos/`. Exemplo: `videos/processo.cjs`, o post da cidade 3D em movimento, com 1080 × 1920 e 30 fotogramas por segundo. Usa as mesmas peças e textos do post; o ficheiro só acrescenta os tempos.
+
+1. `cd trabalho && node video.cjs ../videos/<nome>.cjs <pasta> --provas 1,3.4,8.75` gera fotogramas soltos. Vê sempre o meio de cada transição, não só os slides parados.
+2. `node video.cjs ../videos/<nome>.cjs <pasta>` gera o vídeo e a capa. Os fotogramas já feitos ficam em `quadros/`; se mudares alguma coisa, usa uma pasta nova.
+3. O vídeo sai sem som. A música escolhe-se no Instagram, para não haver problemas de direitos.
+
+Movimento:
+
+- **A linha comanda.** Desenha-se sozinha, a câmara segue-a e cada peça só aparece quando ela lá chega.
+- **Uma coisa de cada vez**: título, peça, número do passo. Pára cerca de dois segundos por slide, para dar tempo de ler.
+- **Entradas travam, saídas aceleram.** Nunca velocidade constante. Título 0,6 s, peças 0,3 a 0,6 s, viagem entre slides 0,95 s.
+- **Cada peça mexe-se como o objeto verdadeiro**: o pino cai e assenta, a planta desenrola-se, a grua pousa o bloco, o balão nasce da ponta. O elástico é só um toque.
+- **As cores mudam com um corte vertical**, como na tira do carrossel. Nunca misturadas: ficam cinzentas a meio.
+- O título está legível no primeiro meio segundo. Texto entre os 270 px de cima e os 420 px de baixo.
+- Nenhuma cena fica totalmente parada: a câmara aproxima-se devagar.
+
+Os princípios de ritmo vêm da skill `motion-design` da LottieFiles (licença MIT, github.com/LottieFiles/motion-design-skill).
+
 ## Stories dos destaques
 
 Pasta `stories/`. Os textos dos seis destaques estão em `stories/textos.md`; já desenhados: `stories/como-faco.cjs`, `stories/dicas.cjs` e `stories/contacto.cjs`.

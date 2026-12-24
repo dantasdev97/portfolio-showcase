@@ -1,6 +1,6 @@
 import * as T from 'three';import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import{chave,velocimetro,estrada,roda,carro}from'./pecas-carro.js';
-import{novelo}from'./pecas-la.js';import{degraus,folha,caneta,interruptor,seta}from'./pecas-estudio.js';import*as testes from'./pecas-testes.js';import*as contacto from'./pecas-contacto.js';import*as mapa from'./pecas-mapa.js';
+import{novelo}from'./pecas-la.js';import{degraus,folha,caneta,interruptor,seta}from'./pecas-estudio.js';import*as testes from'./pecas-testes.js';import*as contacto from'./pecas-contacto.js';import*as mapa from'./pecas-mapa.js';import{iniciaFilme}from'./filme.js';
 const PECAS={chave,velocimetro,roda,carro,novelo,degraus,folha,caneta,interruptor,seta,...testes,...contacto,...mapa};
 // 1 unidade = 100 px. Coordenadas dos dados em px, com o zero no canto superior esquerdo do carrossel.
 const U=100,VD='#00e05a';
@@ -29,6 +29,7 @@ function fio(c,f,t){const g=new T.Group(),L=c.getLength(),r=(f.raio||30)/U,q=r*.
   const G=new T.TubeGeometry(new T.CatmullRomCurve3(pts),N*2,r*.6,14);if(f.cores){const q=G.attributes.position,h=f.cores.map(h=>new T.Color(h)),a=new Float32Array(q.count*3);for(let i=0;i<q.count;i++)h[Math.min(h.length-1,Math.max(0,Math.floor(q.getX(i)/10.8)))].toArray(a,i*3);G.setAttribute('color',new T.BufferAttribute(a,3))}
   g.add(sh(new T.Mesh(G,new T.MeshStandardMaterial({color:f.cores?'#fff':f.cor,vertexColors:!!f.cores,map:x,bumpMap:x,bumpScale:2.5,roughness:1,envMapIntensity:.55,toneMapped:false}))))}
  return g}
+iniciaFilme(PECAS);
 window.faz=async D=>{await Promise.all(['600 50px FD','400 50px Geist','600 50px Geist'].map(f=>document.fonts.load(f)));const n=D.slides.length,A=D.alto||1350,m=A/200,s=new T.Scene();
  const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(2);r.setSize(1080,A);r.toneMapping=T.NeutralToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
  s.environment=new T.PMREMGenerator(r).fromScene(new RoomEnvironment(),.03).texture;
