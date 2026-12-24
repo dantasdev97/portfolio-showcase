@@ -140,6 +140,7 @@ mus=m*g[:,None];A=mus+FX*.72
 A=fil(A,lo=28,o=2);A=np.tanh(A*1.05/np.percentile(np.abs(A),99.9)*.95);A=A/np.abs(A).max()*.92
 wave_=lambda n,x:(lambda f:(f.setnchannels(2),f.setsampwidth(2),f.setframerate(R),f.writeframes((x*32767).astype('<i2').tobytes()),f.close()))(wave.open(S+'public/'+n,'wb'))
 wave_('musica.wav',A)
+E=fil(FX*.72,lo=28,o=2);wave_('efeitos.wav',np.tanh(E*1.05)/1.05*min(1,.8/np.abs(E).max()))  # para quem juntar música no Instagram
 db=lambda x:round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1)
 for n,a,z in(('tensão',0,150),('porta fechada',150,262),('subida',262,290),('cheio 1',300,540),('golpes',540,615),('verbos',615,660),('relógio',660,712),('cheio 2',720,960),('fecho',960,1080)):
     x=A[int(f_(a)):int(f_(z))].mean(1);X=np.abs(np.fft.rfft(x))**2;f=np.fft.rfftfreq(len(x),1/R);e=[round(10*np.log10(X[(f>=l)&(f<h)].sum()/X.sum()+1e-9),1) for l,h in((25,120),(120,500),(500,2000),(2000,6000),(6000,16000))];print(f'{n:14}',db(x),'grave…agudo',*map(float,e))

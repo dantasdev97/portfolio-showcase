@@ -147,6 +147,8 @@ Regras deste molde:
 - Um verde por cena. Quando aparece outro, o primeiro apaga-se.
 - Se houver voz, `voz.py`, `voz2.py` e `som.py` fazem uma provisória (Piper, português de Portugal, gravações CC0). A final deve ser gravada por uma pessoa.
 
+Para escolher planos novos e rever o vídeo no fim, usa também a skill `video-shotcraft`.
+
 Os princípios de ritmo vêm da skill `motion-design` da LottieFiles (licença MIT, github.com/LottieFiles/motion-design-skill).
 
 ## Stories dos destaques
