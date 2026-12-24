@@ -108,6 +108,42 @@ Movimento:
 - O título está legível no primeiro meio segundo. Texto entre os 270 px de cima e os 420 px de baixo.
 - Nenhuma cena fica totalmente parada: a câmara aproxima-se devagar.
 
+### Cenário realista: a loja (`videos/estore/`)
+
+Rua, fachada, estore, interior, telemóvel e mapa com materiais fotografados. Serve para qualquer Reel sobre negócios locais.
+
+1. `python3 baixa.py <pasta>` traz as texturas e objetos da Poly Haven. São **CC0, domínio público**: sem licença nem créditos. Pesam 170 MB, por isso não vão para o repositório.
+2. `python3 tons.py <pasta>` aproxima as fotografias da paleta, sem apagar o desgaste.
+3. Junta `reel.js` com o esbuild para `<pasta>/reel.min.js` (three 0.170).
+4. `PH=<pasta> node reel.cjs 540 <saída> 1.2,2.7,4.2` gera provas; `PH=<pasta> node reel.cjs 1080 <saída> 30 0 660` gera os fotogramas.
+
+Regras deste cenário:
+
+- **Sempre para dentro.** Cada passagem é a câmara a entrar num objeto que contém a cena seguinte: o «O» da placa, a lojinha do mapa, a porta, o ecrã do telemóvel. Nunca um corte nem um fundido solto.
+- A última passagem entra num ecrã que mostra o primeiro fotograma: o vídeo repete sem se notar.
+- O zoom avança por proporção, não por distância; de outra forma parece travar ao chegar perto.
+- Materiais escuros e pouco saturados, para o verde da marca ser a única cor forte. Um só verde por cena.
+- Nada de preços nos ecrãs reais: tapam-se em `site(imagem, [[x, y, largura, altura]])`.
+- O «b» da Funnel Display a meio da palavra perde o pé (`semPe`), senão lê-se um ponto.
+
+### Texto animado com voz (`videos/mes/`)
+
+«Trabalhou o mês inteiro»: 12 cenas, 36 segundos, feito em Remotion. É o molde para Reels de motion design. O Remotion é gratuito para uma pessoa ou empresas até três; a licença é dele.
+
+1. `npm i --ignore-scripts` e `python3 prepara.py`, `python3 fonte.py` (precisa de `fonttools`).
+2. As duas cenas da loja em 3D saem de `videos/estore/mes3d.js`, para `public/3d/` (`fecha` 0–60, `aberto` 0–70).
+3. `voz.py` e `voz2.py` geram uma **voz provisória** (Piper, português de Portugal, gravações CC0); `som.py` faz a música, os efeitos e a mistura. Nada tem direitos de terceiros.
+4. `node faz.mjs junta`, depois `node faz.mjs fotos .4 <pasta> 0,40,320` para provas ou `node faz.mjs troco 0 539 <pasta>` para os fotogramas.
+
+Regras deste molde:
+
+- 120 batidas por minuto: 15 fotogramas por batida. Cortes, toques e palavras caem na batida, e a palavra entra quando a voz a diz.
+- O título enche a largura (`cabe`), cada letra sobe de trás de uma máscara com mola.
+- **Um elemento passa de cena para cena**: o cartão «Porta aberta» abre-se e é a loja; o relógio enche-se de verde e é a placa ABERTO; o telemóvel é o mesmo em cinco cenas.
+- 2.5D em tudo; 3D a sério só em um ou dois momentos.
+- Um verde por cena. Quando aparece outro, o primeiro apaga-se.
+- O último fotograma liga ao primeiro.
+
 Os princípios de ritmo vêm da skill `motion-design` da LottieFiles (licença MIT, github.com/LottieFiles/motion-design-skill).
 
 ## Stories dos destaques
