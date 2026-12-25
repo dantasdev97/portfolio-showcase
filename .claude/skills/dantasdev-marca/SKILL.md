@@ -138,6 +138,7 @@ Regras deste cenário:
    - `node faz.mjs lista .2 m0 todos.json 0 1079` faz um passe pequeno do vídeo inteiro (`todos.json` é a lista de 0 a 1079).
    - `python3 mede.py m0 tab.json` decide quantas posições cada fotograma precisa. `tabm.json` é a mesma tabela com 0,5 somado a cada valor.
    - `lista 1 f tab.json …` e `lista 1 fm tabm.json …` geram as imagens: cerca de 8000, meia hora a uma hora. Divide-se em dois processos.
+   - `node chaves.mjs tab.json tab-k.json` (e o mesmo com `tabm`) diz que imagem 3D usa cada posição. Sem isto, a placa ABERTO ficava com contorno duplo.
    - `python3 rasto.py f fm tab-n.json h <parte> 4`, as quatro partes ao mesmo tempo, junta tudo num rasto contínuo. Juntar só as posições deixava o texto repetido em degraus.
 6. Exporta-se com ffmpeg a 60 por segundo, bt709, duas vezes: com `musica.wav` e só com `efeitos.wav`.
 

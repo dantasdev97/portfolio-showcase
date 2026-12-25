@@ -6,6 +6,7 @@ import sys,json,os,glob,math
 import numpy as np,cv2
 P,PM,nf,O,a,b=*sys.argv[1:5],int(sys.argv[5]),int(sys.argv[6])
 SO=[int(x) for x in sys.argv[7:]];cv2.setNumThreads(1);n=json.load(open(nf));N=len(n);CUT={562,585,615};PASSO=2.2;os.makedirs(O,exist_ok=True)
+KY=[json.load(open(nf.replace('-n','-k'))),json.load(open(nf.replace('tab-n','tabm-k')))]
 FI=[{int(p.split('-')[-1][:-5]):p for p in glob.glob(d+'/*.jpeg')} for d in(P,PM)];ini=[0]
 for c in n:ini.append(ini[-1]+c)
 LIN=((np.arange(256)/255.)**2.2).astype('f4');X,Y=np.meshgrid(np.arange(1080,dtype='f4'),np.arange(1920,dtype='f4'))
@@ -30,7 +31,9 @@ def meio(A,B):
 def faz(g):
     f,h=g//2,g%2;c=n[f];o=f'{O}/{g:05d}.jpeg'
     if c==1:cv2.imwrite(o,ler(h,ini[f]),Q);return
-    I=[ler(h,ini[f]+k) for k in range(c)];seg=None
+    J=range(ini[f],ini[f]+c);y=KY[h]
+    if y[J[0]]:J=[i for i in J if i==J[0] or y[i]!=y[i-1]]  # nas cenas 3D, posições com a mesma imagem davam contorno duplo
+    I=[ler(h,i) for i in J];seg=None
     if not(h and (f+1 in CUT or f==N-1)):seg=ler(1,ini[f]) if h==0 else ler(0,ini[f+1])
     S,w=0,0;L=I+([seg] if seg is not None else [])
     for k in range(len(L)-1):
