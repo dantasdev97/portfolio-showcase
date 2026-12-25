@@ -134,7 +134,14 @@ Regras deste cenário:
 2. As duas cenas da loja em 3D saem de `videos/estore/mes3d.js`, para `public/3d/`: `mes3d.cjs` faz os fotogramas (`fecha` 0–60, `aberto` 0–70) e `mes3dsub.cjs` os quartos de fotograma dos trechos rápidos (11–40 e 0–30, passo .25). Depois, `python3 prepara.py`.
 3. `python3 musica.py` compõe a música e os efeitos. Nada tem direitos de terceiros. O fim liga ao início também no som.
 4. `node faz.mjs junta`. Provas: `node faz.mjs lista .4 <pasta> tabela.json 0 99`, em que a tabela é a lista de fotogramas a ver.
-5. Final a 60 por segundo, com desfoque de movimento verdadeiro: um passe pequeno (`lista .2`) do vídeo inteiro, `mede.py` decide quantas posições cada fotograma precisa, `lista 1` gera-as e `funde.py` junta-as em luz linear.
+5. Final a 60 por segundo, com desfoque de movimento verdadeiro (`pip install opencv-python-headless`):
+   - `node faz.mjs lista .2 m0 todos.json 0 1079` faz um passe pequeno do vídeo inteiro (`todos.json` é a lista de 0 a 1079).
+   - `python3 mede.py m0 tab.json` decide quantas posições cada fotograma precisa. `tabm.json` é a mesma tabela com 0,5 somado a cada valor.
+   - `lista 1 f tab.json …` e `lista 1 fm tabm.json …` geram as imagens: cerca de 8000, meia hora a uma hora. Divide-se em dois processos.
+   - `python3 rasto.py f fm tab-n.json h <parte> 4`, as quatro partes ao mesmo tempo, junta tudo num rasto contínuo. Juntar só as posições deixava o texto repetido em degraus.
+6. Exporta-se com ffmpeg a 60 por segundo, bt709, duas vezes: com `musica.wav` e só com `efeitos.wav`.
+
+Antes do passe final, vê uma folha com todas as cenas a 320 de largura **e** o texto pequeno ao tamanho real. Um erro nas medidas das letras só se via aí: `Linha` tem de medir com o mesmo peso com que escreve.
 
 Regras deste molde:
 
