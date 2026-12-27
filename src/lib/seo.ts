@@ -4,7 +4,10 @@ import { CONTACT_EMAIL, socialLinks } from "@/lib/contact";
 // O domínio sem "www" reencaminha para este; os endereços oficiais têm de ser os finais.
 export const SITE_URL = "https://www.dantasdev.pt";
 export const SITE_NAME = "Augusto Dantas";
+/** Imagem das partilhas (WhatsApp, redes sociais). */
 export const DEFAULT_IMAGE = "/og/inicio.jpg";
+/** Imagem para os resultados do Google, que desaconselha texto por cima e logótipos. */
+const SEARCH_IMAGES = ["1x1", "4x3", "16x9"].map((r) => `/img/criacao-de-sites-leiria-${r}.jpg`);
 
 const price = (key: string) => planosFallback.find((p) => p.key === key)?.preco_base;
 
@@ -36,6 +39,24 @@ export const homeJsonLd = {
       publisher: { "@id": PERSON },
     },
     {
+      "@type": "WebPage",
+      "@id": `${SITE_URL}/#pagina`,
+      url: `${SITE_URL}/`,
+      name: DEFAULT_TITLE,
+      description: DEFAULT_DESCRIPTION,
+      inLanguage: "pt-PT",
+      isPartOf: { "@id": `${SITE_URL}/#site` },
+      about: { "@id": BUSINESS },
+      mainEntity: { "@id": BUSINESS },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: absoluteUrl(SEARCH_IMAGES[0]),
+        width: 1200,
+        height: 1200,
+        caption: "Sites da Kromacar, Barbearia Of Brothers e MimiArt em três telemóveis",
+      },
+    },
+    {
       ...authorRef,
       image: absoluteUrl("/perfil.jpg"),
       jobTitle: "Web designer e programador",
@@ -49,7 +70,7 @@ export const homeJsonLd = {
       "@id": BUSINESS,
       name: "Augusto Dantas, web designer",
       url: `${SITE_URL}/`,
-      image: absoluteUrl(DEFAULT_IMAGE),
+      image: SEARCH_IMAGES.map(absoluteUrl),
       description: DEFAULT_DESCRIPTION,
       founder: { "@id": PERSON },
       email: CONTACT_EMAIL,
