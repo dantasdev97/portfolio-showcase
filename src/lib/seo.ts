@@ -1,4 +1,4 @@
-import { planosFallback } from "@/data/planos";
+import { planosFallback, type Plano } from "@/data/planos";
 import { CONTACT_EMAIL, socialLinks } from "@/lib/contact";
 
 // O domínio sem "www" reencaminha para este; os endereços oficiais têm de ser os finais.
@@ -26,6 +26,39 @@ const BUSINESS = `${SITE_URL}/#negocio`;
 /** Referência ao autor, para as páginas de projeto. */
 export const authorRef = { "@type": "Person", "@id": PERSON, name: SITE_NAME, url: `${SITE_URL}/` };
 
+const offer = (p: Plano) => ({
+  "@type": "Offer",
+  itemOffered: { "@type": "Service", name: p.name, description: p.descricao },
+  priceSpecification: { "@type": "PriceSpecification", minPrice: p.preco_base, priceCurrency: "EUR" },
+});
+
+const areaServed = [
+  { "@type": "City", name: "Leiria" },
+  { "@type": "Country", name: "Portugal" },
+];
+
+/** Páginas de serviço: o que é, por quanto e onde fica no site. */
+export const serviceJsonLd = (path: string, name: string, description: string, planos: Plano[]) => [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    description,
+    url: absoluteUrl(path),
+    provider: { "@type": "ProfessionalService", "@id": BUSINESS, name: "Augusto Dantas, web designer", url: `${SITE_URL}/` },
+    areaServed,
+    offers: planos.map(offer),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Início", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name, item: absoluteUrl(path) },
+    ],
+  },
+];
+
 /** Quem é, o que vende, onde e por quanto: só dados que estão visíveis na página. */
 export const homeJsonLd = {
   "@context": "https://schema.org",
@@ -35,6 +68,7 @@ export const homeJsonLd = {
       "@id": `${SITE_URL}/#site`,
       url: `${SITE_URL}/`,
       name: SITE_NAME,
+      alternateName: ["dantasdev", "dantasdev.pt"],
       inLanguage: "pt-PT",
       publisher: { "@id": PERSON },
     },
@@ -69,6 +103,7 @@ export const homeJsonLd = {
       "@type": "ProfessionalService",
       "@id": BUSINESS,
       name: "Augusto Dantas, web designer",
+      alternateName: "dantasdev",
       url: `${SITE_URL}/`,
       image: SEARCH_IMAGES.map(absoluteUrl),
       description: DEFAULT_DESCRIPTION,
@@ -77,18 +112,11 @@ export const homeJsonLd = {
       telephone: "+351913821065",
       priceRange: `Desde ${Math.min(...planosFallback.map((p) => p.preco_base))} €`,
       address: { "@type": "PostalAddress", addressLocality: "Leiria", addressCountry: "PT" },
-      areaServed: [
-        { "@type": "City", name: "Leiria" },
-        { "@type": "Country", name: "Portugal" },
-      ],
+      areaServed,
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Serviços",
-        itemListElement: planosFallback.map((p) => ({
-          "@type": "Offer",
-          itemOffered: { "@type": "Service", name: p.name, description: p.descricao },
-          priceSpecification: { "@type": "PriceSpecification", minPrice: p.preco_base, priceCurrency: "EUR" },
-        })),
+        itemListElement: planosFallback.map(offer),
       },
     },
   ],

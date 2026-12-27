@@ -6,8 +6,8 @@ import { projects } from "./data/projects";
 import { SITE_URL } from "./lib/seo";
 
 /** Páginas geradas em cada publicação (scripts/prerender.mjs). */
-export const routes = ["/", ...projects.map((p) => `/projeto/${p.id}`), "/privacidade", "/termos"];
-export const sitemapRoutes = ["/", ...projects.map((p) => `/projeto/${p.id}`)];
+export const sitemapRoutes = ["/", "/lojas-online", "/quanto-custa-um-site", ...projects.map((p) => `/projeto/${p.id}`)];
+export const routes = [...sitemapRoutes, "/privacidade", "/termos"];
 export { SITE_URL };
 
 export function render(url: string): { html: string; head: string } {

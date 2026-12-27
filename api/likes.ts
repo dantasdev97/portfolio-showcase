@@ -12,16 +12,15 @@
  *   POST /api/likes { projectId, deviceId, action: "like" | "unlike" } -> { count, liked }
  *
  * Variáveis de ambiente (Vercel):
- *   GITHUB_TOKEN — PAT com permissão Contents: write (já usado pelo /api/orcamento)
+ *   GITHUB_TOKEN — PAT com permissão Contents: write
  */
+
+import { contentsUrl, githubHeaders, githubToken, readFile } from "./_github";
 
 export const config = { runtime: "edge" };
 
-const OWNER = "dantasdev97";
-const REPO = "portfolio-showcase";
 const FILE = "src/data/likes.json";
 const BRANCH = "likes-data";
-const GH = "https://api.github.com";
 
 type LikesMap = Record<string, string[]>;
 
@@ -32,21 +31,8 @@ const JSON_HEADERS = {
   "Content-Type": "application/json",
 };
 
-function ghHeaders(token: string): Record<string, string> {
-  const h: Record<string, string> = {
-    Accept: "application/vnd.github+json",
-    "X-GitHub-Api-Version": "2022-11-28",
-    "User-Agent": "dantasdev-portfolio",
-  };
-  if (token) h["Authorization"] = `Bearer ${token}`;
-  return h;
-}
-
-async function readLikes(token: string): Promise<{ map: LikesMap; sha?: string }> {
-  const res = await fetch(
-    `${GH}/repos/${OWNER}/${REPO}/contents/${FILE}?ref=${BRANCH}`,
-    { headers: ghHeaders(token), cache: "no-store" }
-  );
+async function readLikes(): Promise<{ map: LikesMap; sha?: string }> {
+  const res = await readFile(FILE, BRANCH);
   if (res.status === 404) return { map: {} };
   if (!res.ok) throw new Error(`read ${res.status}`);
   const data = (await res.json()) as { sha: string; content: string };
@@ -60,9 +46,9 @@ async function readLikes(token: string): Promise<{ map: LikesMap; sha?: string }
 
 async function writeLikes(token: string, map: LikesMap, sha: string | undefined, msg: string) {
   const content = btoa(unescape(encodeURIComponent(JSON.stringify(map, null, 2) + "\n")));
-  return fetch(`${GH}/repos/${OWNER}/${REPO}/contents/${FILE}`, {
+  return fetch(contentsUrl(FILE), {
     method: "PUT",
-    headers: { ...ghHeaders(token), "Content-Type": "application/json" },
+    headers: { ...githubHeaders(token), "Content-Type": "application/json" },
     body: JSON.stringify({ message: msg, content, branch: BRANCH, ...(sha ? { sha } : {}) }),
   });
 }
@@ -72,7 +58,7 @@ export default async function handler(req: Request): Promise<Response> {
     return new Response(null, { status: 204, headers: JSON_HEADERS });
   }
 
-  const token = (typeof process !== "undefined" && process.env?.GITHUB_TOKEN) || "";
+  const token = githubToken();
 
   // ---- GET: contagem de um projeto ----
   if (req.method === "GET") {
@@ -81,7 +67,7 @@ export default async function handler(req: Request): Promise<Response> {
       return new Response(JSON.stringify({ error: "projectId em falta" }), { status: 400, headers: JSON_HEADERS });
     }
     try {
-      const { map } = await readLikes(token);
+      const { map } = await readLikes();
       const count = map[projectId]?.length ?? 0;
       return new Response(JSON.stringify({ count }), {
         status: 200,
@@ -112,7 +98,7 @@ export default async function handler(req: Request): Promise<Response> {
 
     // Retry em conflito de sha (escritas concorrentes)
     for (let attempt = 0; attempt < 4; attempt++) {
-      const { map, sha } = await readLikes(token);
+      const { map, sha } = await readLikes();
       const set = new Set(map[projectId] ?? []);
       if (action === "like") set.add(deviceId);
       else set.delete(deviceId);
@@ -123,6 +109,7 @@ export default async function handler(req: Request): Promise<Response> {
         return new Response(JSON.stringify({ count: set.size, liked: action === "like" }), { status: 200, headers: JSON_HEADERS });
       }
       if (put.status !== 409) {
+        console.error("GitHub recusou guardar o like:", put.status);
         return new Response(JSON.stringify({ error: "Erro ao guardar like" }), { status: 502, headers: JSON_HEADERS });
       }
       // 409 → outro pedido escreveu primeiro; tenta de novo com sha fresco

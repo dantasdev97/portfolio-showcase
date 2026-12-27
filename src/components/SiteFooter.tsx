@@ -18,6 +18,8 @@ const SiteFooter = () => (
         {socials.map((s) => (
           <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className={linkClass}>{s.label}</a>
         ))}
+        <Link to="/lojas-online" className={linkClass}>Lojas online</Link>
+        <Link to="/quanto-custa-um-site" className={linkClass}>Quanto custa um site</Link>
         <Link to="/privacidade" className={linkClass}>Privacidade</Link>
         <Link to="/termos" className={linkClass}>Termos</Link>
         <button type="button" onClick={openCookieSettings} className={linkClass}>Cookies</button>
